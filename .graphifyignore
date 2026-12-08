@@ -1,0 +1,23 @@
+# Graphify Ignore — Excluir skills vendoreadas, librerias externas, scratch y bundles minificados
+.agents/skills/
+**/.agents/skills/
+HERENCIA/LIBRERIA_EXTERNA/
+**/HERENCIA/LIBRERIA_EXTERNA/
+scripts/_archive_legacy/
+**/scripts/_archive_legacy/
+scratch/
+**/scratch/
+logs/
+**/logs/
+.vscode/
+**/.vscode/
+*.min.js
+**/*.min.js
+*.umd.js
+**/*.umd.js
+*.bundle.js
+**/*.bundle.js
+tsconfig.json
+**/tsconfig.json
+tsconfig.*.json
+**/tsconfig.*.json

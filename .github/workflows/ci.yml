@@ -1,0 +1,100 @@
+name: CI — Lint, Typecheck, Tests, Build & E2E
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, Typecheck, Vitest, Build & Playwright
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      CI: "true"
+      NEXT_TELEMETRY_DISABLED: "1"
+      PLAYWRIGHT_PORT: "3100"
+      NEXT_PUBLIC_SITE_URL: "http://127.0.0.1:3100"
+      NEXT_PUBLIC_SUPABASE_URL: "https://ci-dummy.supabase.co"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "ci-dummy-anon-key-not-a-real-secret"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: TypeScript type-check
+        run: npm run type-check
+
+      - name: Unit & integration tests (Vitest)
+        run: npm test
+
+      - name: Next.js production build
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        if: github.event_name == 'pull_request'
+        run: npx playwright install chromium --with-deps
+
+      - name: Run Playwright E2E smoke tests
+        if: github.event_name == 'pull_request'
+        run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  supabase-preview-sync:
+    name: Sync Preview Branch Migrations (Never Production)
+    if: github.event_name == 'pull_request' && vars.ENABLE_SUPABASE_PREVIEW == 'true'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PREVIEW_PROJECT_REF: ${{ vars.SUPABASE_PREVIEW_PROJECT_REF }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_PREVIEW_DB_PASSWORD }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Push migrations to Preview Branch only
+        if: env.SUPABASE_PREVIEW_PROJECT_REF != '' && env.SUPABASE_ACCESS_TOKEN != ''
+        run: |
+          set -euo pipefail
+          supabase link --project-ref "$SUPABASE_PREVIEW_PROJECT_REF"
+          supabase db push --include-seed

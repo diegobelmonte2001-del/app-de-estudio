@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "charliermarsh.ruff",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.tailwindcss",
+    "christian-kohler.path-intellisense",
+    "mikestead.dotenv",
+    "mechatroner.rainbow-csv"
+  ]
+}
