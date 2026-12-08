@@ -2,7 +2,7 @@
 
 > **Proyecto**: App de estudio
 > **Tipo**: FULLSTACK (Aplicación de Software SaaS Fullstack de alto rendimiento.)
-> **Stack Principal**: Next.js / Vite / React, TypeScript estricto, Tailwind CSS, PostgreSQL / Supabase.
+> **Stack Principal**: Next.js 15 (App Router), React 19, TypeScript 5.6, Tailwind CSS v4, Supabase SSR, Zod v4, `@google/genai`, Zustand, Motion, Sonner, React Markdown (`remark-gfm`), Vitest & Playwright.
 > **Fecha de Inicio**: 2026-12-08
 > **Estado**: Activo / 100% Conforme (Verde)
 
