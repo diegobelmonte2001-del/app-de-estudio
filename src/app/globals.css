@@ -1,7 +1,106 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --color-brand-primary: #18181b;
-  --color-brand-accent: #2563eb;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  --color-canvas: #F5F5F7;
+  --color-surface: #FFFFFF;
+  --color-cobalt: #2B4EFF;
+  --color-cobalt-hover: #2140E6;
+  --color-ink: #141416;
+  --color-muted: #6E6E73;
+  --color-brand-primary: #141416;
+  --color-brand-accent: #2B4EFF;
+}
+
+@layer base {
+  html {
+    background-color: #F5F5F7;
+    color: #141416;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F5F5F7;
+    color: #141416;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Apple-clean elevated surface card */
+.apple-card {
+  background-color: #FFFFFF;
+  border-radius: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.03),
+    0 8px 24px -4px rgba(0, 0, 0, 0.04);
+}
+
+/* Tactile 3D ceramic puck surfaces */
+.puck-active {
+  background: linear-gradient(180deg, #3D5EFF 0%, #2B4EFF 55%, #1E3DE0 100%);
+  box-shadow:
+    0 10px 24px -4px rgba(43, 78, 255, 0.42),
+    0 4px 10px -2px rgba(43, 78, 255, 0.28),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 5px rgba(15, 31, 140, 0.3);
+}
+
+.puck-completed {
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  box-shadow:
+    0 10px 22px -4px rgba(16, 185, 129, 0.32),
+    0 4px 8px -2px rgba(5, 150, 105, 0.2),
+    inset 0 2px 3px rgba(255, 255, 255, 0.32),
+    inset 0 -3px 5px rgba(6, 95, 70, 0.28);
+}
+
+.puck-pending {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F2F2F5 65%, #E8E8ED 100%);
+  box-shadow:
+    0 8px 18px -4px rgba(0, 0, 0, 0.09),
+    0 2px 5px rgba(0, 0, 0, 0.05),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.07);
+}
+
+/* Floating glass dock */
+.floating-dock {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 12px 36px -6px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

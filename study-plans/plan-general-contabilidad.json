@@ -1,0 +1,775 @@
+{
+  "id": "plan-pgc-espana",
+  "slug": "plan-general-contabilidad",
+  "title": "Plan General de Contabilidad Española",
+  "subject": "Contabilidad",
+  "description": "Ruta intensiva de 7 días para dominar el Real Decreto 1514/2007 (PGC): Marco Conceptual, Normas de Registro y Valoración, Cuadro de Cuentas y Cuentas Anuales con enfoque de examen.",
+  "language": "es",
+  "totalPages": 200,
+  "targetGrade": 9,
+  "examDate": "2026-12-15",
+  "createdAt": "2026-12-08T09:00:00.000Z",
+  "updatedAt": "2026-12-08T09:00:00.000Z",
+  "sources": [
+    {
+      "id": "src-pgc-rd1514",
+      "title": "Real Decreto 1514/2007 — Plan General de Contabilidad (Texto Consolidado)",
+      "type": "pdf",
+      "pages": 140,
+      "summary": "Marco Conceptual, Normas de Registro y Valoración (NRV), Cuentas Anuales y Cuadro de Cuentas."
+    },
+    {
+      "id": "src-apuntes-catedra",
+      "title": "Apuntes de Contabilidad Financiera Superior y Supuestos Prácticos",
+      "type": "notes",
+      "pages": 60,
+      "summary": "Esquemas de asientos frecuentes, criterios de valoración y trampas habituales de examen."
+    }
+  ],
+  "topics": [
+    {
+      "id": "topic-1-marco-conceptual",
+      "order": 1,
+      "title": "Lección introductoria / Marco conceptual",
+      "description": "Fundamentos del PGC: imagen fiel, principios contables, elementos de las cuentas anuales y criterios de valoración.",
+      "estimatedHours": 2.5,
+      "sourceIds": ["src-pgc-rd1514", "src-apuntes-catedra"],
+      "steps": [
+        {
+          "id": "step-t1-smart-text",
+          "type": "smart_text",
+          "title": "Marco conceptual: cómo dar sentido a las cuentas",
+          "subtitle": "Lección interactiva · 4 secciones clave del PGC",
+          "estimatedMinutes": 18,
+          "content": {
+            "title": "Marco conceptual: cómo dar sentido a las cuentas",
+            "subtitle": "Primera parte obligatoria del PGC (RD 1514/2007)",
+            "sourceIds": ["src-pgc-rd1514", "src-apuntes-catedra"],
+            "readingTimeMinutes": 18,
+            "sections": [
+              {
+                "id": "sec-t1-1-finalidad",
+                "title": "La finalidad: una imagen fiel y útil",
+                "estimatedMinutes": 4,
+                "markdown": "El **Marco Conceptual** es la piedra angular de la contabilidad española y tiene carácter **obligatorio**. Su misión principal es garantizar que las cuentas anuales muestren la **imagen fiel** del patrimonio, de la situación financiera y de los resultados de la empresa.\n\n### Fondo económico sobre forma jurídica\nAl contabilizar una operación se atiende siempre a su **realidad económica** y no solo a su forma jurídica. Por ejemplo, un *leasing* financiero se registra como un activo del arrendatario aunque la propiedad legal siga siendo del banco hasta ejercer la opción de compra.\n\n### Requisitos de la información financiera\n| Requisito | Qué exige en la práctica |\n| --- | --- |\n| **Relevancia** | Útil para tomar decisiones económicas (ayuda a evaluar hechos pasados, presentes o futuros). |\n| **Fiabilidad** | Libre de errores materiales y sesgos; incluye la **integridad** (sin omisiones significativas). |\n| **Comparabilidad** | Permite contrastar la empresa en el tiempo y frente a otras empresas. |\n| **Claridad** | Comprensible para usuarios con conocimiento razonable de economía y contabilidad. |\n\n> **Clave de examen:** Si la aplicación estricta de una norma impide mostrar la imagen fiel, debe suministrarse información complementaria en la Memoria; y en casos excepcionales, dejar de aplicar la norma explicándolo en la Memoria.",
+                "keyTakeaways": [
+                  "La imagen fiel prevalece sobre cualquier formalismo: fondo económico > forma jurídica.",
+                  "Los 2 requisitos principales son Relevancia y Fiabilidad (con Integridad); los 2 complementarios son Comparabilidad y Claridad."
+                ],
+                "inlineCheck": {
+                  "id": "check-t1-1",
+                  "question": "Una empresa firma un contrato de arrendamiento financiero donde asume todos los riesgos y beneficios del bien, aunque la escritura sigue a nombre de la entidad financiera. ¿Cómo debe registrarse según el Marco Conceptual?",
+                  "options": [
+                    "Como un gasto por alquiler mensual hasta que se transfiera la propiedad legal.",
+                    "Como un activo y un pasivo financiero en el balance, atendiendo al fondo económico de la operación.",
+                    "Solo en una nota informativa de la Memoria sin impacto en el Balance."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "El principio de fondo económico sobre forma jurídica exige reconocer el activo y la deuda cuando se transfieren sustancialmente los riesgos y beneficios inherentes a la propiedad."
+                }
+              },
+              {
+                "id": "sec-t1-2-principios",
+                "title": "Principios para registrar las operaciones",
+                "estimatedMinutes": 5,
+                "markdown": "El PGC recoge **6 principios contables obligatorios** que guían cada asiento:\n\n1. **Empresa en funcionamiento**: se presume que la actividad continuará en un futuro previsible; los activos no se valoran a precio de liquidación.\n2. **Devengo**: los ingresos y gastos se imputan al ejercicio en que ocurre la **corriente real** de bienes y servicios, con independencia de cuándo se cobren o paguen (corriente monetaria).\n3. **Uniformidad**: elegido un criterio dentro de las alternativas permitidas, debe mantenerse en el tiempo y aplicarse a operaciones similares salvo cambio justificado en la Memoria.\n4. **Prudencia**: se contabilizan únicamente los beneficios realizados a la fecha de cierre, pero se tienen en cuenta **todos los riesgos y pérdidas** tan pronto como sean conocidos.\n5. **No compensación**: no se compensan partidas de activo con pasivo ni ingresos con gastos, salvo que una norma lo autorice expresamente.\n6. **Importancia relativa**: se admite la no aplicación estricta de algún principio cuando su efecto cuantitativo o cualitativo sea escasamente significativo y no altere la imagen fiel.\n\n### Conflicto entre principios\nCuando dos principios chocan entre sí, **prevalece siempre el que mejor conduzca a la imagen fiel**. *(Trampa clásica: en el PGC de 1990 prevalecía la prudencia; en el PGC 2007 actual prevalece la imagen fiel).* ",
+                "keyTakeaways": [
+                  "Memoriza los 6 principios con la regla: E-D-U-P-N-I (Empresa en funcionamiento, Devengo, Uniformidad, Prudencia, No compensación, Importancia relativa).",
+                  "En caso de conflicto entre principios, en el PGC vigente prevalece la imagen fiel, NO la prudencia."
+                ],
+                "inlineCheck": {
+                  "id": "check-t1-2",
+                  "question": "Si surge un conflicto entre el principio de prudencia y el principio de devengo en el PGC actual (RD 1514/2007), ¿cuál prevalece?",
+                  "options": [
+                    "Siempre el principio de prudencia, por ser el más conservador.",
+                    "Siempre el principio de devengo.",
+                    "El que mejor conduzca a que las cuentas anuales expresen la imagen fiel."
+                  ],
+                  "correctIndex": 2,
+                  "explanation": "A diferencia del PGC de 1990, el PGC de 2007 establece explícitamente que ante conflicto entre principios prevalecerá el que mejor refleje la imagen fiel."
+                }
+              },
+              {
+                "id": "sec-t1-3-elementos",
+                "title": "Qué se reconoce en las cuentas",
+                "estimatedMinutes": 4,
+                "markdown": "El Marco Conceptual define **5 elementos** repartidos entre el Balance y la Cuenta de Pérdidas y Ganancias (o el ECPN):\n\n### Elementos del Balance\n- **Activos**: bienes, derechos y otros recursos **controlados económicamente** por la empresa, resultantes de sucesos pasados, de los que se espera obtener **beneficios económicos futuros**.\n- **Pasivos**: obligaciones actuales surgidas de sucesos pasados para cuya extinción se espera desprenderse de recursos que puedan producir beneficios económicos (incluye provisiones).\n- **Patrimonio Neto**: parte residual de los activos una vez deducidos todos los pasivos ($PN = A - P$).\n\n### Elementos de Resultados\n- **Ingresos**: incrementos en el patrimonio neto durante el ejercicio (aumentos de activos o disminuciones de pasivos) que no procedan de aportaciones de los socios.\n- **Gastos**: decrementos en el patrimonio neto durante el ejercicio (disminuciones de activos o aumentos de pasivos) que no procedan de distribuciones a los socios.\n\n### Criterios de registro o reconocimiento\nPara dar de alta un elemento en contabilidad deben cumplirse **dos condiciones simultáneas**:\n1. Que sea **probable** la obtención o cesión de recursos con beneficios económicos.\n2. Que su valor pueda determinarse con un grado adecuado de **fiabilidad**.",
+                "keyTakeaways": [
+                  "Un activo no exige propiedad legal, sino control económico y expectativa de beneficios futuros.",
+                  "Para reconocer cualquier elemento hacen falta probabilidad y valoración fiable."
+                ],
+                "inlineCheck": {
+                  "id": "check-t1-3",
+                  "question": "¿Cuál de las siguientes afirmaciones sobre los ingresos es correcta según el Marco Conceptual?",
+                  "options": [
+                    "Una ampliación de capital aportada por los socios es un ingreso del ejercicio.",
+                    "Un ingreso es un incremento del patrimonio neto que no tiene su origen en aportaciones de los socios o propietarios.",
+                    "Solo existe ingreso cuando se recibe el cobro efectivo en cuenta bancaria."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "Las aportaciones de socios aumentan el patrimonio neto directamente pero no son ingresos; además, por el principio de devengo, el ingreso no depende del cobro."
+                }
+              },
+              {
+                "id": "sec-t1-4-valoracion",
+                "title": "Cómo se asigna un valor",
+                "estimatedMinutes": 5,
+                "markdown": "La valoración es el proceso por el que se asigna un valor monetario a cada elemento. El PGC define **10 criterios de valoración** esenciales; estos son los más preguntados en examen:\n\n| Criterio | Definición esencial | Ejemplo típico |\n| --- | --- | --- |\n| **Coste histórico** | Precio de adquisición (si se compra) o coste de producción (si se fabrica). | Maquinaria comprada + transporte + instalación. |\n| **Valor razonable** | Importe por el que puede intercambiarse un activo entre partes interesadas e informadas en condiciones de independencia mutua. | Acciones cotizadas en Bolsa (cartera de negociación). |\n| **Valor neto realizable (VNR)** | Importe obtenible por enajenación en el mercado menos costes estimados de venta (y de terminación si procede). | Test de deterioro de existencias. |\n| **Valor actual** | Flujos de efectivo futuros actualizados a un tipo de descuento adecuado. | Provisiones a largo plazo. |\n| **Valor en uso** | Valor actual de los flujos futuros esperados por el uso de un activo en el curso normal del negocio. | Test de deterioro del inmovilizado (importe recuperable = máx(VR-CV, Valor en uso)). |\n| **Coste amortizado** | Importe inicial - reembolsos de principal ± imputación a PyG (TIE) - deterioros. | Préstamos y créditos a vencimiento. |\n| **Valor contable (en libros)** | Importe neto registrado en balance tras deducir amortización acumulada y deterioros. | Valor neto contable (VNC) de un vehículo. |\n\n> **Fórmula crítica de examen:** $\\text{Importe Recuperable} = \\max(\\text{Valor Razonable} - \\text{Costes de Venta},\\; \\text{Valor en Uso})$. Hay deterioro cuando $\\text{Valor Contable} > \\text{Importe Recuperable}$.",
+                "keyTakeaways": [
+                  "El coste histórico incluye todos los gastos adicionales hasta que el activo esté en condiciones de funcionamiento.",
+                  "El coste amortizado usa el Tipo de Interés Efectivo (TIE) para repartir intereses y comisiones.",
+                  "El importe recuperable es el MAYOR entre el valor razonable neto de costes de venta y el valor en uso."
+                ],
+                "inlineCheck": {
+                  "id": "check-t1-4",
+                  "question": "Una máquina tiene un valor contable de 40.000 €, un valor razonable menos costes de venta de 34.000 € y un valor en uso de 37.000 €. ¿Cuál es el deterioro a registrar?",
+                  "options": [
+                    "6.000 €",
+                    "3.000 €",
+                    "0 €, porque no se va a vender la máquina."
+                  ],
+                  "correctIndex": 1,
+                  "explanation": "El importe recuperable es el mayor entre 34.000 € y 37.000 €, es decir, 37.000 €. Como el valor contable (40.000 €) supera al importe recuperable (37.000 €), el deterioro es de 3.000 €."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "step-t1-flashcards",
+          "type": "flashcards",
+          "title": "Flashcards: Marco Conceptual (SM-2)",
+          "subtitle": "8 tarjetas de recuerdo activo con repetición espaciada",
+          "estimatedMinutes": 8,
+          "content": {
+            "description": "Afianza los principios, requisitos y criterios de valoración clave del Marco Conceptual.",
+            "cards": [
+              {
+                "id": "fc-t1-1",
+                "front": "¿Qué prevalece cuando existe un conflicto entre dos principios contables en el PGC 2007?",
+                "back": "Prevalece el principio que mejor conduzca a que las cuentas anuales expresen la **imagen fiel** del patrimonio, situación financiera y resultados.",
+                "hint": "Cuidado: cambió respecto al PGC de 1990.",
+                "conceptTag": "Principios Contables"
+              },
+              {
+                "id": "fc-t1-2",
+                "front": "Enumera los 6 principios contables obligatorios del PGC.",
+                "back": "1. Empresa en funcionamiento\n2. Devengo\n3. Uniformidad\n4. Prudencia\n5. No compensación\n6. Importancia relativa",
+                "hint": "Regla mnemotécnica: E-D-U-P-N-I.",
+                "conceptTag": "Principios Contables"
+              },
+              {
+                "id": "fc-t1-3",
+                "front": "¿Qué diferencia el principio de devengo del criterio de caja?",
+                "back": "El **devengo** imputa ingresos y gastos cuando ocurre la corriente real de bienes y servicios, con independencia de la fecha de cobro o pago.",
+                "hint": "Corriente real vs. corriente monetaria.",
+                "conceptTag": "Devengo"
+              },
+              {
+                "id": "fc-t1-4",
+                "front": "¿Qué es la 'integridad' dentro de los requisitos de la información financiera?",
+                "back": "Es una cualidad derivada de la **fiabilidad** que exige que la información financiera contenga, de forma completa, todos los datos que pueden influir en la toma de decisiones, sin omisiones significativas.",
+                "conceptTag": "Requisitos de Información"
+              },
+              {
+                "id": "fc-t1-5",
+                "front": "¿Cuáles son las dos condiciones simultáneas para reconocer (registrar) un elemento en las cuentas anuales?",
+                "back": "1. Que sea **probable** la obtención o cesión de recursos que incorporen beneficios económicos.\n2. Que su valor pueda determinarse con un grado adecuado de **fiabilidad**.",
+                "conceptTag": "Criterios de Reconocimiento"
+              },
+              {
+                "id": "fc-t1-6",
+                "front": "Define el Importe Recuperable de un activo.",
+                "back": "Es el **mayor** entre:\n- Su **valor razonable menos los costes de venta**\n- Su **valor en uso**",
+                "hint": "Se usa para calcular el deterioro de valor.",
+                "conceptTag": "Criterios de Valoración"
+              },
+              {
+                "id": "fc-t1-7",
+                "front": "¿Cómo se calcula el Valor Contable (o en libros) de un activo?",
+                "back": "Importe por el que figura registrado en el balance una vez deducida su **amortización acumulada** y cualquier **corrección valorativa por deterioro** acumulada.",
+                "conceptTag": "Criterios de Valoración"
+              },
+              {
+                "id": "fc-t1-8",
+                "front": "¿Qué tipo de interés se utiliza en el criterio del Coste Amortizado?",
+                "back": "El **Tipo de Interés Efectivo (TIE)**, que iguala el valor en libros de un instrumento financiero con los flujos de efectivo estimados a lo largo de su vida esperada.",
+                "conceptTag": "Coste Amortizado"
+              }
+            ]
+          }
+        },
+        {
+          "id": "step-t1-quiz",
+          "type": "quiz",
+          "title": "Quiz de verificación: Marco Conceptual",
+          "subtitle": "6 preguntas tipo examen con explicación de distractores",
+          "estimatedMinutes": 10,
+          "content": {
+            "description": "Comprueba tu dominio de la Primera Parte del PGC antes de avanzar al marco legal.",
+            "passingScorePercent": 75,
+            "questions": [
+              {
+                "id": "q-t1-1",
+                "type": "mcq",
+                "prompt": "Una sociedad presta un servicio de consultoría el 20 de diciembre de 2026 y cobra la factura el 15 de enero de 2027. ¿En qué ejercicio debe reconocer el ingreso?",
+                "options": [
+                  "En 2026, por aplicación del principio de devengo.",
+                  "En 2027, por aplicación del principio de prudencia.",
+                  "Mitad en 2026 y mitad en 2027, por uniformidad.",
+                  "A elección de la empresa, siempre que lo explique en la Memoria."
+                ],
+                "correctIndex": 0,
+                "explanation": "El principio de devengo obliga a imputar el ingreso al ejercicio en que se produce la corriente real (prestación del servicio en diciembre de 2026), con independencia del cobro.",
+                "distractorNotes": [
+                  "Correcta: refleja fielmente el principio de devengo.",
+                  "Error: la prudencia no retrasa ingresos ya realizados ni sustituye al devengo por criterio de caja.",
+                  "Error: no existe reparto arbitrario entre ejercicios.",
+                  "Error: el devengo es obligatorio y no optativo."
+                ],
+                "conceptTag": "Principio de Devengo",
+                "topicId": "topic-1-marco-conceptual"
+              },
+              {
+                "id": "q-t1-2",
+                "type": "mcq",
+                "prompt": "¿Cuál de los siguientes NO es uno de los 6 principios contables recogidos en el Marco Conceptual del PGC 2007?",
+                "options": [
+                  "Uniformidad",
+                  "Precio de adquisición",
+                  "No compensación",
+                  "Importancia relativa"
+                ],
+                "correctIndex": 1,
+                "explanation": "El 'precio de adquisición' pasó a ser un criterio de valoración (dentro de coste histórico) en el PGC 2007, dejando de ser un principio contable.",
+                "distractorNotes": [
+                  "Sí es uno de los 6 principios contables.",
+                  "Correcta: en el PGC 2007 es un criterio de valoración, no un principio.",
+                  "Sí es uno de los 6 principios contables.",
+                  "Sí es uno de los 6 principios contables."
+                ],
+                "conceptTag": "Principios Contables",
+                "topicId": "topic-1-marco-conceptual"
+              },
+              {
+                "id": "q-t1-3",
+                "type": "true_false",
+                "prompt": "Verdadero o Falso: Según el principio de no compensación, una empresa puede compensar en el Balance un saldo deudor con un cliente frente a un saldo acreedor con un proveedor distinto si ambos vencen el mismo día.",
+                "options": ["Verdadero", "Falso"],
+                "correctIndex": 1,
+                "explanation": "Falso. Salvo que una norma disponga expresamente lo contrario, no pueden compensarse partidas del activo y del pasivo ni de ingresos y gastos.",
+                "distractorNotes": [
+                  "Incorrecto: violaría el principio de no compensación y ocultaría riesgos reales.",
+                  "Correcta: cada partida se valora y presenta de forma separada."
+                ],
+                "conceptTag": "No Compensación",
+                "topicId": "topic-1-marco-conceptual"
+              },
+              {
+                "id": "q-t1-4",
+                "type": "mcq",
+                "prompt": "Unas mercaderías tienen un coste histórico de 12.000 €, un precio estimado de venta de 11.500 € y unos costes necesarios para venderlas de 800 €. ¿Cuál es su Valor Neto Realizable (VNR)?",
+                "options": ["12.000 €", "11.500 €", "10.700 €", "12.300 €"],
+                "correctIndex": 2,
+                "explanation": "El VNR es el precio estimado de venta menos los costes estimados necesarios para llevar a cabo la venta: 11.500 € - 800 € = 10.700 € (generando un deterioro de 1.300 €).",
+                "distractorNotes": [
+                  "12.000 € es el coste histórico, no el VNR.",
+                  "11.500 € olvida restar los costes de venta de 800 €.",
+                  "Correcta: 11.500 - 800 = 10.700 €.",
+                  "Error: los costes de venta se restan, nunca se suman."
+                ],
+                "conceptTag": "Valor Neto Realizable",
+                "topicId": "topic-1-marco-conceptual"
+              },
+              {
+                "id": "q-t1-5",
+                "type": "mcq",
+                "prompt": "¿Cuál de estos elementos se registra directamente en el Patrimonio Neto y NO en la Cuenta de Pérdidas y Ganancias como ingreso?",
+                "options": [
+                  "Ventas de mercaderías a crédito.",
+                  "Aportaciones dinerarias de los socios en una ampliación de capital.",
+                  "Intereses devengados de un depósito bancario.",
+                  "Ingresos por arrendamiento de un local propiedad de la empresa."
+                ],
+                "correctIndex": 1,
+                "explanation": "La definición de ingreso excluye explícitamente las aportaciones de los socios o propietarios, que incrementan el Patrimonio Neto directamente.",
+                "distractorNotes": [
+                  "Las ventas son ingresos ordinarios en PyG.",
+                  "Correcta: es una operación con propietarios, no un ingreso.",
+                  "Los intereses son ingresos financieros en PyG.",
+                  "El alquiler cobrado o devengado es un ingreso de explotación."
+                ],
+                "conceptTag": "Elementos de las Cuentas Anuales",
+                "topicId": "topic-1-marco-conceptual"
+              },
+              {
+                "id": "q-t1-6",
+                "type": "mcq",
+                "prompt": "Al cierre del ejercicio, la empresa detecta un litigio judicial con alta probabilidad de perder 50.000 € y otro litigio donde es muy probable ganar 30.000 €. ¿Qué exige el principio de prudencia?",
+                "options": [
+                  "Contabilizar ambos: una provisión de 50.000 € y un ingreso de 30.000 €.",
+                  "Compensar ambos y registrar una pérdida neta de 20.000 €.",
+                  "Contabilizar únicamente la provisión por la pérdida probable de 50.000 € y no registrar el beneficio no realizado de 30.000 €.",
+                  "No registrar ninguno hasta que exista sentencia firme."
+                ],
+                "correctIndex": 2,
+                "explanation": "La prudencia obliga a reconocer los riesgos y pérdidas tan pronto como sean conocidos, pero los beneficios solo cuando estén realizados a la fecha de cierre.",
+                "distractorNotes": [
+                  "Error: no se registran ganancias contingentes no realizadas.",
+                  "Error: además incumpliría el principio de no compensación.",
+                  "Correcta: asimetría propia del principio de prudencia.",
+                  "Error: las pérdidas probables y fiablemente estimables deben provisionarse."
+                ],
+                "conceptTag": "Principio de Prudencia",
+                "topicId": "topic-1-marco-conceptual"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic-2-marco-legal",
+      "order": 2,
+      "title": "Marco legal y evolución del PGC",
+      "description": "Estructura en 5 partes del PGC, partes obligatorias vs. facultativas, adaptación a NIIF/NIC y PGC de Pymes.",
+      "estimatedHours": 1.5,
+      "sourceIds": ["src-pgc-rd1514"],
+      "steps": [
+        {
+          "id": "step-t2-smart-text",
+          "type": "smart_text",
+          "title": "Estructura en 5 partes y obligatoriedad del PGC",
+          "subtitle": "Qué es obligatorio y qué es voluntario en el RD 1514/2007",
+          "estimatedMinutes": 10,
+          "content": {
+            "title": "Estructura en 5 partes y obligatoriedad del PGC",
+            "sourceIds": ["src-pgc-rd1514"],
+            "readingTimeMinutes": 10,
+            "sections": [
+              {
+                "id": "sec-t2-1-partes",
+                "title": "Las 5 partes del PGC: obligatorias vs. facultativas",
+                "estimatedMinutes": 5,
+                "markdown": "El Plan General de Contabilidad (RD 1514/2007, modificado por el RD 1/2021) se organiza en **5 partes**:\n\n| Parte | Denominación | Carácter |\n| --- | --- | --- |\n| 1ª | Marco Conceptual de la Contabilidad | **Obligatorio** |\n| 2ª | Normas de Registro y Valoración (NRV) | **Obligatorio** |\n| 3ª | Cuentas Anuales | **Obligatorio** |\n| 4ª | Cuadro de Cuentas | **Facultativo** (orientativo) |\n| 5ª | Definiciones y Relaciones Contables | **Facultativo** (salvo criterios de registro) |\n\n> **Trampa clásica:** La numeración y denominación de las cuentas (Partes 4ª y 5ª) NO son obligatorias, pero las empresas suelen seguirlas para facilitar la comparabilidad y el volcado directo a los modelos oficiales de Cuentas Anuales.",
+                "keyTakeaways": [
+                  "Partes 1ª, 2ª y 3ª son obligatorias; Partes 4ª y 5ª son facultativas.",
+                  "El RD 1/2021 actualizó especialmente Instrumentos Financieros (NRV 9ª) e Ingresos por ventas (NRV 14ª) para converger con NIIF 9 y NIIF 15."
+                ]
+              },
+              {
+                "id": "sec-t2-2-pymes",
+                "title": "PGC de Pymes y límites de aplicación",
+                "estimatedMinutes": 5,
+                "markdown": "Las pequeñas y medianas empresas pueden optar por el **PGC de Pymes (RD 1515/2007)** si durante **dos ejercicios consecutivos** cumplen al menos **dos de tres límites**:\n\n- **Total activo** $\\le 4.000.000\\text{ €}$\n- **Importe neto de la cifra de negocios** $\\le 8.000.000\\text{ €}$\n- **Número medio de trabajadores** $\\le 50$\n\nLas empresas que aplican PGC Pymes **no están obligadas** a elaborar el Estado de Cambios en el Patrimonio Neto (ECPN) ni el Estado de Flujos de Efectivo (EFE).",
+                "keyTakeaways": [
+                  "Regla 4-8-50 durante 2 ejercicios consecutivos (al menos 2 de 3 requisitos).",
+                  "En PGC Pymes solo son obligatorios Balance, PyG y Memoria."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "step-t2-quiz",
+          "type": "quiz",
+          "title": "Quiz rápido: Estructura legal y Pymes",
+          "subtitle": "3 preguntas clave sobre obligatoriedad y límites",
+          "estimatedMinutes": 5,
+          "content": {
+            "passingScorePercent": 70,
+            "questions": [
+              {
+                "id": "q-t2-1",
+                "type": "mcq",
+                "prompt": "¿Qué partes del PGC tienen carácter estrictamente obligatorio?",
+                "options": [
+                  "Las 5 partes sin excepción.",
+                  "Partes 1ª (Marco Conceptual), 2ª (NRV) y 3ª (Cuentas Anuales).",
+                  "Solo la 1ª (Marco Conceptual) y la 4ª (Cuadro de Cuentas)."
+                ],
+                "correctIndex": 1,
+                "explanation": "Las partes 1ª, 2ª y 3ª son de aplicación obligatoria; las partes 4ª y 5ª son facultativas.",
+                "distractorNotes": [
+                  "Falso: las partes 4ª y 5ª son facultativas.",
+                  "Correcta.",
+                  "Falso: el cuadro de cuentas es facultativo y faltan NRV y Cuentas Anuales."
+                ],
+                "conceptTag": "Estructura del PGC",
+                "topicId": "topic-2-marco-legal"
+              },
+              {
+                "id": "q-t2-2",
+                "type": "true_false",
+                "prompt": "Verdadero o Falso: Una pyme que aplica el PGC de Pymes está obligada a presentar el Estado de Flujos de Efectivo (EFE).",
+                "options": ["Verdadero", "Falso"],
+                "correctIndex": 1,
+                "explanation": "Falso. En el PGC de Pymes tanto el EFE como el ECPN son voluntarios.",
+                "distractorNotes": [
+                  "Incorrecto: es una simplificación clave del PGC de Pymes.",
+                  "Correcta."
+                ],
+                "conceptTag": "PGC Pymes",
+                "topicId": "topic-2-marco-legal"
+              },
+              {
+                "id": "q-t2-3",
+                "type": "mcq",
+                "prompt": "¿Cuáles son los umbrales de Activo, Cifra de Negocios y Trabajadores para poder aplicar el PGC de Pymes?",
+                "options": [
+                  "4 M€ de activo, 8 M€ de cifra de negocios y 50 trabajadores.",
+                  "2 M€ de activo, 4 M€ de cifra de negocios y 25 trabajadores.",
+                  "11,4 M€ de activo, 22,8 M€ de cifra de negocios y 250 trabajadores."
+                ],
+                "correctIndex": 0,
+                "explanation": "Se recuerda fácilmente con la regla 4 - 8 - 50 (cumpliendo 2 de 3 durante 2 ejercicios consecutivos).",
+                "distractorNotes": [
+                  "Correcta: regla 4-8-50.",
+                  "Incorrecto: cifras inferiores a las vigentes.",
+                  "Incorrecto: esos son los límites de cuenta de PyG abreviada."
+                ],
+                "conceptTag": "Límites PGC Pymes",
+                "topicId": "topic-2-marco-legal"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic-3-inmovilizado",
+      "order": 3,
+      "title": "Inmovilizado y arrendamientos",
+      "description": "Inmovilizado material e intangible, amortizaciones, deterioros, permutas y arrendamiento financiero vs. operativo (NRV 2ª a 8ª).",
+      "estimatedHours": 3,
+      "sourceIds": ["src-pgc-rd1514", "src-apuntes-catedra"],
+      "steps": [
+        {
+          "id": "step-t3-smart-text",
+          "type": "smart_text",
+          "title": "Valoración inicial, amortización y arrendamientos",
+          "subtitle": "NRV 2ª, 3ª, 5ª y 8ª del PGC",
+          "estimatedMinutes": 12,
+          "content": {
+            "title": "Valoración inicial, amortización y arrendamientos",
+            "sourceIds": ["src-pgc-rd1514", "src-apuntes-catedra"],
+            "readingTimeMinutes": 12,
+            "sections": [
+              {
+                "id": "sec-t3-1-valoracion",
+                "title": "Precio de adquisición y activación de gastos financieros",
+                "estimatedMinutes": 6,
+                "markdown": "El **inmovilizado material** se valora inicialmente por su precio de adquisición o coste de producción:\n\n- **Se incluyen**: importe facturado (menos descuentos), aranceles, impuestos indirectos **no recuperables**, transporte, seguros, instalación y el valor actual de las obligaciones de **desmantelamiento o retiro**.\n- **Gastos financieros**: es **obligatorio** capitalizarlos únicamente si el inmovilizado necesita un periodo **superior a 1 año** para estar en condiciones de uso (y solo hasta ese momento).\n- **Fondo de comercio** (NRV 6ª): solo surge en combinaciones de negocios, se amortiza en **10 años** (salvo prueba en contrario) y su deterioro **NO es reversible**.",
+                "keyTakeaways": [
+                  "Impuestos indirectos no recuperables (p.ej. IVA no deducible) SÍ forman parte del coste del inmovilizado.",
+                  "Capitalización de intereses obligatoria solo si la puesta en marcha supera 1 año.",
+                  "El deterioro del fondo de comercio nunca revierte."
+                ]
+              },
+              {
+                "id": "sec-t3-2-arrendamientos",
+                "title": "Arrendamiento financiero vs. operativo (NRV 8ª)",
+                "estimatedMinutes": 6,
+                "markdown": "Un arrendamiento es **financiero** cuando se transfieren sustancialmente todos los riesgos y beneficios inherentes a la propiedad:\n\n- Se presume financiero si existe **opción de compra** y no hay dudas razonables de que se ejercerá.\n- El arrendatario registra un **activo** (por el menor entre el valor razonable del bien y el valor actual de los pagos mínimos) y un **pasivo financiero**.\n- En el **arrendamiento operativo**, las cuotas se registran simplemente como gasto del ejercicio en la cuenta **(621) Arrendamientos y cánones**.",
+                "keyTakeaways": [
+                  "Arrendamiento financiero: activo + deuda por el MENOR entre valor razonable y valor actual de los pagos mínimos.",
+                  "Arrendamiento operativo: gasto periódico en cuenta (621)."
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "step-t3-flashcards",
+          "type": "flashcards",
+          "title": "Flashcards: Inmovilizado y Leasing",
+          "subtitle": "4 tarjetas de alto rendimiento",
+          "estimatedMinutes": 5,
+          "content": {
+            "cards": [
+              {
+                "id": "fc-t3-1",
+                "front": "¿Cuándo es obligatorio capitalizar gastos financieros en el inmovilizado material?",
+                "back": "Cuando el activo necesite un periodo de tiempo **superior a un año** para estar en condiciones de uso, incluyendo solo los devengados antes de dicha puesta en funcionamiento.",
+                "conceptTag": "Inmovilizado Material"
+              },
+              {
+                "id": "fc-t3-2",
+                "front": "¿Puede revertir una corrección valorativa por deterioro del Fondo de Comercio?",
+                "back": "**No.** El deterioro del fondo de comercio es irreversible según la NRV 6ª.",
+                "conceptTag": "Inmovilizado Intangible"
+              },
+              {
+                "id": "fc-t3-3",
+                "front": "¿Por qué importe inicial registra el arrendatario un activo en un arrendamiento financiero?",
+                "back": "Por el **menor** entre el valor razonable del activo arrendado y el valor actual al inicio de los pagos mínimos acordados (incluida la opción de compra).",
+                "conceptTag": "Arrendamientos"
+              },
+              {
+                "id": "fc-t3-4",
+                "front": "¿Qué cuenta refleja el gasto de un alquiler operativo?",
+                "back": "La cuenta **(621) Arrendamientos y cánones**.",
+                "conceptTag": "Arrendamientos"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic-4-instrumentos-financieros",
+      "order": 4,
+      "title": "Instrumentos financieros y moneda extranjera",
+      "description": "Carteras de activos y pasivos financieros tras el RD 1/2021 (NRV 9ª) y diferencias de cambio en moneda extranjera (NRV 11ª).",
+      "estimatedHours": 3,
+      "sourceIds": ["src-pgc-rd1514"],
+      "steps": []
+    },
+    {
+      "id": "topic-5-existencias",
+      "order": 5,
+      "title": "Existencias y valoración de almacén",
+      "description": "Métodos PMP y FIFO, variación de existencias (610/710) y deterioro por Valor Neto Realizable (NRV 10ª).",
+      "estimatedHours": 1.5,
+      "sourceIds": ["src-pgc-rd1514"],
+      "steps": []
+    },
+    {
+      "id": "topic-6-impuesto-beneficios",
+      "order": 6,
+      "title": "Impuestos sobre beneficios",
+      "description": "Impuesto corriente (6300), diferencias permanentes vs. temporarias imponibles y deducibles, activos y pasivos por impuesto diferido (NRV 13ª).",
+      "estimatedHours": 2.5,
+      "sourceIds": ["src-pgc-rd1514", "src-apuntes-catedra"],
+      "steps": []
+    },
+    {
+      "id": "topic-7-ingresos-provisiones-subvenciones",
+      "order": 7,
+      "title": "Ingresos, provisiones y subvenciones",
+      "description": "Reconocimiento de ingresos en 5 pasos (NRV 14ª), provisiones y contingencias (NRV 15ª) y subvenciones de capital vs. explotación (NRV 18ª).",
+      "estimatedHours": 2.5,
+      "sourceIds": ["src-pgc-rd1514"],
+      "steps": []
+    },
+    {
+      "id": "topic-8-gastos-ingresos",
+      "order": 8,
+      "title": "Cuentas de gastos e ingresos",
+      "description": "Grupos 6 y 7, periodificación contable (480/485), regularización de resultados y grupos 8 y 9 de patrimonio neto.",
+      "estimatedHours": 2,
+      "sourceIds": ["src-pgc-rd1514"],
+      "steps": []
+    },
+    {
+      "id": "topic-9-patrimonio-neto",
+      "order": 9,
+      "title": "Patrimonio neto y operaciones societarias",
+      "description": "Constitución, ampliaciones y reducciones de capital, prima de emisión, reservas legales y aplicación del resultado.",
+      "estimatedHours": 2,
+      "sourceIds": ["src-apuntes-catedra"],
+      "steps": []
+    },
+    {
+      "id": "topic-10-cuentas-anuales",
+      "order": 10,
+      "title": "Cuentas anuales y memoria",
+      "description": "Balance, Cuenta de Pérdidas y Ganancias, ECPN, EFE y contenido mínimo de la Memoria (3ª Parte del PGC).",
+      "estimatedHours": 2,
+      "sourceIds": ["src-pgc-rd1514"],
+      "steps": []
+    },
+    {
+      "id": "topic-11-combinaciones-negocios",
+      "order": 11,
+      "title": "Combinaciones de negocios y consolidación",
+      "description": "Método de adquisición (NRV 19ª), negocios conjuntos y nociones de estados financieros consolidados.",
+      "estimatedHours": 2,
+      "sourceIds": ["src-pgc-rd1514"],
+      "steps": []
+    },
+    {
+      "id": "topic-12-simulacro-final",
+      "order": 12,
+      "title": "Simulacro global y repaso final del PGC",
+      "description": "Evaluación cronometrada tipo examen oficial con detección automática de lagunas por tema.",
+      "estimatedHours": 1.5,
+      "sourceIds": ["src-pgc-rd1514", "src-apuntes-catedra"],
+      "steps": [
+        {
+          "id": "step-t12-mock-1",
+          "type": "mock_exam",
+          "title": "Simulacro Parcial PGC — Bloques 1 a 3",
+          "subtitle": "8 preguntas cronometradas · 15 minutos",
+          "estimatedMinutes": 15,
+          "mockExamId": "mock-pgc-bloques-1-3"
+        }
+      ]
+    }
+  ],
+  "mockExams": [
+    {
+      "id": "mock-pgc-bloques-1-3",
+      "title": "Simulacro Parcial PGC — Marco Conceptual, Legal e Inmovilizado",
+      "description": "Examen cronometrado de 8 preguntas con trampas frecuentes de convocatorias universitarias y oposiciones de Hacienda.",
+      "durationMinutes": 15,
+      "topicIds": [
+        "topic-1-marco-conceptual",
+        "topic-2-marco-legal",
+        "topic-3-inmovilizado"
+      ],
+      "questions": [
+        {
+          "id": "mq-1",
+          "type": "mcq",
+          "prompt": "En caso de conflicto entre el principio de prudencia y el de uniformidad, el PGC vigente establece que prevalecerá:",
+          "options": [
+            "Siempre el principio de prudencia.",
+            "El principio que mejor conduzca a la imagen fiel.",
+            "Siempre el principio de uniformidad.",
+            "El principio de importancia relativa."
+          ],
+          "correctIndex": 1,
+          "explanation": "El Marco Conceptual del PGC 2007 sitúa la imagen fiel por encima de cualquier principio individual en caso de conflicto.",
+          "distractorNotes": [
+            "Trampa del antiguo PGC de 1990.",
+            "Correcta.",
+            "Incorrecto.",
+            "Incorrecto."
+          ],
+          "conceptTag": "Imagen Fiel",
+          "topicId": "topic-1-marco-conceptual"
+        },
+        {
+          "id": "mq-2",
+          "type": "mcq",
+          "prompt": "Un equipamiento industrial tiene un valor contable de 90.000 €, un valor razonable menos costes de venta de 78.000 € y un valor en uso de 84.000 €. ¿Qué deterioro corresponde contabilizar?",
+          "options": ["12.000 €", "6.000 €", "0 €", "84.000 €"],
+          "correctIndex": 1,
+          "explanation": "Importe recuperable = máx(78.000, 84.000) = 84.000 €. Deterioro = 90.000 - 84.000 = 6.000 €.",
+          "distractorNotes": [
+            "Error: toma el menor en lugar del mayor.",
+            "Correcta.",
+            "Error: sí existe deterioro porque VNC > Importe recuperable.",
+            "Error: 84.000 € es el importe recuperable, no la pérdida."
+          ],
+          "conceptTag": "Importe Recuperable",
+          "topicId": "topic-1-marco-conceptual"
+        },
+        {
+          "id": "mq-3",
+          "type": "mcq",
+          "prompt": "¿Cuál de las siguientes partes del PGC NO es de aplicación obligatoria?",
+          "options": [
+            "Marco Conceptual de la Contabilidad.",
+            "Normas de Registro y Valoración.",
+            "Cuentas Anuales.",
+            "Cuadro de Cuentas."
+          ],
+          "correctIndex": 3,
+          "explanation": "La 4ª Parte (Cuadro de Cuentas) y la 5ª Parte (Definiciones y Relaciones Contables) son facultativas.",
+          "distractorNotes": [
+            "1ª Parte: obligatoria.",
+            "2ª Parte: obligatoria.",
+            "3ª Parte: obligatoria.",
+            "Correcta: 4ª Parte es facultativa."
+          ],
+          "conceptTag": "Estructura del PGC",
+          "topicId": "topic-2-marco-legal"
+        },
+        {
+          "id": "mq-4",
+          "type": "true_false",
+          "prompt": "Verdadero o Falso: El deterioro de valor reconocido sobre un Fondo de Comercio puede revertirse en ejercicios posteriores si mejora la rentabilidad de la unidad generadora de efectivo.",
+          "options": ["Verdadero", "Falso"],
+          "correctIndex": 1,
+          "explanation": "Falso. Según la NRV 6ª, las correcciones valorativas por deterioro reconocidas en el fondo de comercio no serán objeto de reversión en ejercicios posteriores.",
+          "distractorNotes": [
+            "Trampa muy común: en inmovilizado material sí revierte, pero en el fondo de comercio NO.",
+            "Correcta."
+          ],
+          "conceptTag": "Fondo de Comercio",
+          "topicId": "topic-3-inmovilizado"
+        },
+        {
+          "id": "mq-5",
+          "type": "mcq",
+          "prompt": "Una empresa compra una máquina cuya instalación y montaje tarda 8 meses y financia la compra con un préstamo bancario. ¿Deben activarse los intereses devengados durante esos 8 meses como mayor valor de la máquina?",
+          "options": [
+            "Sí, siempre es obligatorio activar los gastos financieros.",
+            "No, porque el periodo necesario para estar en condiciones de uso no supera el año.",
+            "Es optativo a criterio de la dirección."
+          ],
+          "correctIndex": 1,
+          "explanation": "La NRV 2ª exige que el inmovilizado necesite un periodo superior a un año para estar en condiciones de uso; si es <= 1 año, los intereses son gasto financiero.",
+          "distractorNotes": [
+            "Falso: solo si supera 1 año.",
+            "Correcta.",
+            "Falso: en el PGC español no es optativo."
+          ],
+          "conceptTag": "Capitalización de Intereses",
+          "topicId": "topic-3-inmovilizado"
+        },
+        {
+          "id": "mq-6",
+          "type": "mcq",
+          "prompt": "En un arrendamiento financiero, el arrendatario debe registrar inicialmente el activo por:",
+          "options": [
+            "El mayor entre el valor razonable y el valor actual de los pagos mínimos.",
+            "El menor entre el valor razonable y el valor actual de los pagos mínimos acordados.",
+            "La suma sin descontar de todas las cuotas del contrato."
+          ],
+          "correctIndex": 1,
+          "explanation": "Por la NRV 8ª, el activo y el pasivo financiero se registran inicialmente por el menor entre el valor razonable del activo y el valor actual de los pagos mínimos.",
+          "distractorNotes": [
+            "Trampa: es el MENOR, no el mayor (al contrario que el importe recuperable).",
+            "Correcta.",
+            "Error: los pagos deben actualizarse financieramente."
+          ],
+          "conceptTag": "Arrendamiento Financiero",
+          "topicId": "topic-3-inmovilizado"
+        },
+        {
+          "id": "mq-7",
+          "type": "mcq",
+          "prompt": "¿Cuál de estos estados financieros NO es obligatorio para una sociedad que aplica el PGC de Pymes?",
+          "options": [
+            "Balance",
+            "Cuenta de Pérdidas y Ganancias",
+            "Estado de Flujos de Efectivo (EFE)",
+            "Memoria"
+          ],
+          "correctIndex": 2,
+          "explanation": "En el PGC de Pymes (RD 1515/2007), ni el EFE ni el ECPN son obligatorios.",
+          "distractorNotes": [
+            "Obligatorio.",
+            "Obligatorio.",
+            "Correcta: voluntario en Pymes.",
+            "Obligatoria."
+          ],
+          "conceptTag": "PGC Pymes",
+          "topicId": "topic-2-marco-legal"
+        },
+        {
+          "id": "mq-8",
+          "type": "mcq",
+          "prompt": "Al adquirir una nave industrial, la empresa paga honorarios de notaría y un impuesto indirecto NO recuperable. ¿Cómo se contabilizan estos importes?",
+          "options": [
+            "Ambos como gastos del ejercicio en el Grupo 6.",
+            "Como mayor precio de adquisición del inmovilizado material.",
+            "El notario se activa y el impuesto siempre va a gasto."
+          ],
+          "correctIndex": 1,
+          "explanation": "El precio de adquisición incluye los gastos adicionales y directamente relacionados hasta su puesta en condiciones de funcionamiento, así como los impuestos indirectos no recuperables.",
+          "distractorNotes": [
+            "Error: infravaloraría el activo.",
+            "Correcta.",
+            "Error: los impuestos indirectos no recuperables también forman parte del precio de adquisición."
+          ],
+          "conceptTag": "Coste Histórico",
+          "topicId": "topic-1-marco-conceptual"
+        }
+      ]
+    }
+  ]
+}
