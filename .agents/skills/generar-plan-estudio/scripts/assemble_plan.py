@@ -132,6 +132,15 @@ def audit_plan(plan: dict[str, Any], strict: bool) -> list[str]:
                 if ref not in mock_ids:
                     errors.append(f"Step '{st.get('id')}' references missing mockExamId '{ref}'")
 
+            elif stype == "interactive_lab":
+                lab_path = content.get("labPath", "")
+                if not isinstance(lab_path, str) or not lab_path.startswith("/labs/") or not lab_path.endswith(".html"):
+                    errors.append(f"InteractiveLab '{st.get('id')}' has invalid labPath '{lab_path}'")
+                else:
+                    disk_path = Path.cwd() / "public" / lab_path.lstrip("/")
+                    if not disk_path.exists():
+                        errors.append(f"InteractiveLab '{st.get('id')}' missing file on disk: {disk_path}")
+
         if strict:
             if not has_smart_text:
                 errors.append(f"Topic '{tid}' missing smart_text step")
@@ -198,6 +207,7 @@ def main() -> None:
         "sources": meta.get("sources", []),
         "topics": topics,
         "mockExams": mock_exams,
+        "curatedResources": meta.get("curatedResources", []),
     }
 
     errors = audit_plan(plan, strict=args.strict_quality)

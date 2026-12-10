@@ -9,12 +9,19 @@ export const SlugSchema = z
     "El slug solo puede contener letras minúsculas, números y guiones",
   );
 
+export const PriorityTierSchema = z.enum(["core_20", "deep_80"]);
+export const SourcePrioritySchema = z.enum(["essential", "recommended", "skip"]);
+
 export const StudySourceSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
   type: z.enum(["pdf", "notes", "slides", "book", "web", "other"]).default("pdf"),
   pages: z.number().int().nonnegative().optional(),
   summary: z.string().optional(),
+  priority: SourcePrioritySchema.optional(),
+  chaptersToRead: z.array(z.string().min(1)).optional(),
+  whyRead: z.string().optional(),
+  url: z.string().url().optional(),
 });
 
 export const InlineCheckSchema = z
@@ -37,6 +44,7 @@ export const SmartTextSectionSchema = z.object({
   markdown: z.string().min(1),
   keyTakeaways: z.array(z.string().min(1)).default([]),
   inlineCheck: InlineCheckSchema.optional(),
+  priority: PriorityTierSchema.optional(),
 });
 
 export const SmartTextContentSchema = z.object({
@@ -53,6 +61,7 @@ export const FlashcardSchema = z.object({
   back: z.string().min(1),
   hint: z.string().optional(),
   conceptTag: z.string().min(1),
+  priority: PriorityTierSchema.optional(),
 });
 
 export const FlashcardDeckContentSchema = z.object({
@@ -71,6 +80,7 @@ export const QuizQuestionSchema = z
     distractorNotes: z.array(z.string()).default([]),
     conceptTag: z.string().min(1),
     topicId: z.string().min(1).optional(),
+    priority: PriorityTierSchema.optional(),
   })
   .refine((data) => data.correctIndex < data.options.length, {
     message: "correctIndex debe estar dentro del rango de options",
@@ -97,7 +107,35 @@ const BaseStepFields = {
   title: z.string().min(1),
   subtitle: z.string().optional(),
   estimatedMinutes: z.number().positive(),
+  priority: PriorityTierSchema.optional(),
 };
+
+export const InteractiveLabContentSchema = z.object({
+  title: z.string().min(1),
+  subtitle: z.string().optional(),
+  labType: z
+    .enum(["simulator", "diagram_2d", "model_3d", "walkthrough", "calculator"])
+    .default("simulator"),
+  labPath: z
+    .string()
+    .regex(
+      /^\/labs\/[a-z0-9-/]+\.html$/,
+      "labPath debe ser una ruta local segura bajo /labs/<ruta>.html",
+    ),
+  instructions: z.array(z.string().min(1)).default([]),
+  learningGoals: z.array(z.string().min(1)).default([]),
+  heightPx: z.number().int().min(360).max(1200).default(620),
+});
+
+export const CuratedResourceSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  type: z.enum(["repo", "3d_model", "dataset", "video", "paper", "tool", "guide"]),
+  url: z.string().url(),
+  whyItMatters: z.string().min(1),
+  topicId: z.string().min(1).optional(),
+  verified: z.boolean().default(true),
+});
 
 export const SmartTextStepSchema = z.object({
   ...BaseStepFields,
@@ -124,11 +162,18 @@ export const MockExamStepSchema = z.object({
   content: MockExamSchema.optional(),
 });
 
+export const InteractiveLabStepSchema = z.object({
+  ...BaseStepFields,
+  type: z.literal("interactive_lab"),
+  content: InteractiveLabContentSchema,
+});
+
 export const StudyStepSchema = z.discriminatedUnion("type", [
   SmartTextStepSchema,
   FlashcardsStepSchema,
   QuizStepSchema,
   MockExamStepSchema,
+  InteractiveLabStepSchema,
 ]);
 
 export const StudyTopicSchema = z.object({
@@ -156,6 +201,7 @@ export const StudyPlanSchema = z.object({
   sources: z.array(StudySourceSchema).default([]),
   topics: z.array(StudyTopicSchema).min(1),
   mockExams: z.array(MockExamSchema).default([]),
+  curatedResources: z.array(CuratedResourceSchema).default([]),
 });
 
 export const UpdatePlanMetaSchema = z
@@ -182,6 +228,8 @@ export const CreateDraftPlanSchema = z.object({
   examDate: z.string().nullable().default(null),
 });
 
+export type PriorityTier = z.infer<typeof PriorityTierSchema>;
+export type SourcePriority = z.infer<typeof SourcePrioritySchema>;
 export type StudySource = z.infer<typeof StudySourceSchema>;
 export type InlineCheck = z.infer<typeof InlineCheckSchema>;
 export type SmartTextSection = z.infer<typeof SmartTextSectionSchema>;
@@ -191,10 +239,13 @@ export type FlashcardDeckContent = z.infer<typeof FlashcardDeckContentSchema>;
 export type QuizQuestion = z.infer<typeof QuizQuestionSchema>;
 export type QuizContent = z.infer<typeof QuizContentSchema>;
 export type MockExam = z.infer<typeof MockExamSchema>;
+export type InteractiveLabContent = z.infer<typeof InteractiveLabContentSchema>;
+export type CuratedResource = z.infer<typeof CuratedResourceSchema>;
 export type SmartTextStep = z.infer<typeof SmartTextStepSchema>;
 export type FlashcardsStep = z.infer<typeof FlashcardsStepSchema>;
 export type QuizStep = z.infer<typeof QuizStepSchema>;
 export type MockExamStep = z.infer<typeof MockExamStepSchema>;
+export type InteractiveLabStep = z.infer<typeof InteractiveLabStepSchema>;
 export type StudyStep = z.infer<typeof StudyStepSchema>;
 export type StudyTopic = z.infer<typeof StudyTopicSchema>;
 export type StudyPlan = z.infer<typeof StudyPlanSchema>;

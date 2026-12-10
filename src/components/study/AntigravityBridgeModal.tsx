@@ -29,6 +29,7 @@ export interface BridgeGapOption {
 
 export interface AntigravityBridgeModalProps {
   open: boolean;
+  planSlug?: string;
   planTitle: string;
   subject: string;
   topics: BridgeTopicOption[];
@@ -40,6 +41,7 @@ type BridgeTab = "prompts" | "import";
 
 export function AntigravityBridgeModal({
   open,
+  planSlug,
   planTitle,
   subject,
   topics,
@@ -93,9 +95,22 @@ export function AntigravityBridgeModal({
 
   const newPlanPrompt = [
     `Genera un paquete JSON válido para importar en "Astra Local — App de Estudio" sobre la materia: [INDICA TU MATERIA].`,
-    `Estructura requerida: slug, subject, title, examDate (YYYY-MM-DD), targetGrade (1-10), sources[], topics[] (con steps de tipo smart_text, flashcards y quiz), y mockExams[].`,
-    `Asegúrate de devolver el JSON completo y limpio listo para pegar en la pestaña "Importar JSON".`,
+    `Estructura requerida: slug, subject, title, examDate (YYYY-MM-DD), targetGrade (1-10), sources[], topics[] (con steps de tipo smart_text, flashcards, quiz e interactive_lab), mockExams[] y curatedResources[].`,
+    `Marca con priority: "core_20" el 20% más rentable de cada tema y valida con npm run validate:plans.`,
   ].join("\n");
+
+  const interactiveLabPrompt = [
+    `Quiero añadir un Laboratorio Interactivo (interactive_lab) a mi plan "${planTitle}" (${subject}) para el Tema ${selectedTopic?.order ?? 1}: "${selectedTopic?.title ?? "General"}".`,
+    doubtText.trim()
+      ? `Idea / concepto a visualizar: ${doubtText.trim()}`
+      : `Diseña un simulador o diagrama interactivo paso a paso en HTML autocontenido (public/labs/${planSlug ?? "<slug>"}/${selectedTopic?.id ?? "tema"}-lab.html) donde pueda manipular parámetros en vivo.`,
+    `Enlázalo en study-plans/${planSlug ?? "<slug>"}.json y valida con npm run validate:plans.`,
+  ].join("\n\n");
+
+  const resourceHuntPrompt = [
+    `Usa subagentes de investigación para hacer un Filtro Bibliográfico 80/20 (sources[] con priority y chaptersToRead) y una Caza de Recursos Open-Source Verificados (curatedResources[]: repos GitHub, modelos 3D, papers, vídeos o datasets) para "${planTitle}" (${subject}).`,
+    `Verifica cada URL antes de añadirla a study-plans/${planSlug ?? "<slug>"}.json y ejecuta npm run validate:plans.`,
+  ].join("\n\n");
 
   const handleImportJson = async () => {
     setImportError(null);
@@ -331,6 +346,57 @@ export function AntigravityBridgeModal({
                           <Copy className="h-3.5 w-3.5" />
                         )}
                         {copiedKey === "new" ? "Copiado" : "Copiar"}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Card 4: Interactive Lab + Open-Source Resource Hunt */}
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-3xl border border-black/[0.06] bg-[#F5F5F7] p-4">
+                      <p className="text-[10px] font-semibold tracking-[0.08em] text-[#2B4EFF] uppercase">
+                        Visualizador 2D/3D
+                      </p>
+                      <h3 className="mt-0.5 text-xs font-bold text-[#141416]">
+                        Crear Lab Interactivo
+                      </h3>
+                      <p className="mt-1 text-[11px] text-zinc-500">
+                        Genera un simulador HTML para el tema seleccionado.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => copyPrompt("lab", interactiveLabPrompt)}
+                        className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-[#141416] shadow-2xs hover:bg-zinc-100"
+                      >
+                        {copiedKey === "lab" ? (
+                          <Check className="h-3 w-3 text-emerald-600" />
+                        ) : (
+                          <Copy className="h-3 w-3" />
+                        )}
+                        {copiedKey === "lab" ? "Copiado" : "Copiar prompt Lab"}
+                      </button>
+                    </div>
+
+                    <div className="rounded-3xl border border-black/[0.06] bg-[#F5F5F7] p-4">
+                      <p className="text-[10px] font-semibold tracking-[0.08em] text-emerald-700 uppercase">
+                        Subagentes 80/20
+                      </p>
+                      <h3 className="mt-0.5 text-xs font-bold text-[#141416]">
+                        Cazar Recursos Open-Source
+                      </h3>
+                      <p className="mt-1 text-[11px] text-zinc-500">
+                        Filtra libros y busca repos, STLs y papers verificados.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => copyPrompt("hunt", resourceHuntPrompt)}
+                        className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-semibold text-[#141416] shadow-2xs hover:bg-zinc-100"
+                      >
+                        {copiedKey === "hunt" ? (
+                          <Check className="h-3 w-3 text-emerald-600" />
+                        ) : (
+                          <Copy className="h-3 w-3" />
+                        )}
+                        {copiedKey === "hunt" ? "Copiado" : "Copiar prompt Caza"}
                       </button>
                     </div>
                   </div>

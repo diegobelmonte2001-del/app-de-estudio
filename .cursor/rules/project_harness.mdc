@@ -1,9 +1,9 @@
-﻿---
+---
 description: Directivas maestras para Cursor Composer en App de estudio
 globs: *
 alwaysApply: true
 ---
 # Directivas para App de estudio (FULLSTACK)
 
-- **Sensores TVD**: Ejecutar obligatoriamente: npm test | npx tsc --noEmit | npm run build
+- **Sensores TVD**: Ejecutar obligatoriamente: npm test && npx tsc --noEmit && npm run build
 - **Protocolos**: Respetar las reglas ubicadas en `.agents/rules/`.

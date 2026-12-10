@@ -52,6 +52,7 @@ export default function PlanWorkspacePage() {
   const activePlan = useStudyStore((s) => s.activePlan);
   const progress = useStudyStore((s) => s.progress);
   const activeTab = useStudyStore((s) => s.activeTab);
+  const sprintMode8020 = useStudyStore((s) => s.sprintMode8020);
   const activeTopicId = useStudyStore((s) => s.activeTopicId);
   const activeStepId = useStudyStore((s) => s.activeStepId);
   const isLoadingPlan = useStudyStore((s) => s.isLoadingPlan);
@@ -59,6 +60,7 @@ export default function PlanWorkspacePage() {
 
   const loadPlan = useStudyStore((s) => s.loadPlan);
   const setActiveTab = useStudyStore((s) => s.setActiveTab);
+  const toggleSprintMode8020 = useStudyStore((s) => s.toggleSprintMode8020);
   const openStep = useStudyStore((s) => s.openStep);
   const closeStep = useStudyStore((s) => s.closeStep);
   const dispatchProgressAction = useStudyStore((s) => s.dispatchProgressAction);
@@ -300,13 +302,21 @@ export default function PlanWorkspacePage() {
           examDate={plan.examDate ?? ""}
           targetGrade={plan.targetGrade}
           activeView={activeTab}
+          sprintMode8020={sprintMode8020}
           sources={plan.sources.map((src) => ({
             id: src.id,
             name: src.title,
             pages: src.pages,
             type: src.type,
+            priority: src.priority,
+            chaptersToRead: src.chaptersToRead,
+            whyRead: src.whyRead,
+            url: src.url,
           }))}
+          curatedResources={plan.curatedResources ?? []}
           onChangeView={setActiveTab}
+          onToggleSprintMode8020={toggleSprintMode8020}
+          onOpenResourceHunt={() => setAntigravityOpen(true)}
           onExportJson={handleExportJson}
           onUpdateMeta={(updates) => {
             void updatePlanMeta(plan.slug, {
@@ -324,6 +334,7 @@ export default function PlanWorkspacePage() {
               topics={pathTopics}
               nextUp={nextUpInfo}
               focusedTopicId={focusedTopicId}
+              sprintMode8020={sprintMode8020}
               onSelectStep={(topicId, stepId) => {
                 setReviewCards(null);
                 setActiveMockExam(null);
@@ -375,6 +386,7 @@ export default function PlanWorkspacePage() {
       {/* Antigravity Bridge Modal */}
       <AntigravityBridgeModal
         open={antigravityOpen}
+        planSlug={plan.slug}
         planTitle={plan.title}
         subject={plan.subject}
         topics={orderedTopics.map((t) => ({

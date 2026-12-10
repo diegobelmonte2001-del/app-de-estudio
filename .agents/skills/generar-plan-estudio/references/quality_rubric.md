@@ -31,7 +31,11 @@ Esta rúbrica rige la generación de cada `topic_XX.json` y `mockExams` para **A
 - **`distractorNotes[]`**: Array de notas breves explicando por qué cada opción incorrecta es falsa o a qué otra patología corresponde.
 - **`conceptTag`**: Etiqueta limpia (ej. `"IRA prerrenal vs NTA"`, `"Cetoacidosis diabética"`) para que la app agrupe las **Lagunas de conocimiento** con precisión.
 
-### D. `mock_exam` (Simulacros)
+### D. `interactive_lab` (Visualizador / Simulador Interactivo)
+- Archivo HTML autocontenido en `public/labs/<slug>/<lab-id>.html` (sin CDN externos frágiles, diseño `#F5F5F7` / `#FFFFFF` / `#2B4EFF`).
+- Enlazado mediante `labPath: "/labs/<slug>/<lab-id>.html"`, con `labType` (`simulator` | `diagram_2d` | `model_3d` | `walkthrough` | `calculator`), `learningGoals[]` e `instructions[]` accionables.
+
+### E. `mock_exam` (Simulacros)
 - **Simulacro Global del Parcial**: 40–50 preguntas (`durationMinutes: 60`) cubriendo el 100% de los `topicIds` del plan, con `topicId` asignado en cada pregunta para que el desglose por tema funcione con exactitud.
 - **Mini-Simulacros por Bloque** (en parciales de ≥ 10 temas): 15–20 preguntas (`durationMinutes: 25`) al final de cada bloque temático (enlazado mediante un paso `type: "mock_exam"` en el último tema de cada bloque).
 - Las preguntas de los simulacros deben tener IDs únicos distintos a los de los quizzes de tema (`mock-global-q01`, `mock-b1-q01`, etc.) y no repetir literalmente las mismas preguntas si hay suficientes en `exam_questions`.

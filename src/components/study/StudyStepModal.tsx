@@ -10,6 +10,7 @@ import { SmartTextViewer } from "./SmartTextViewer";
 import { FlashcardPlayer } from "./FlashcardPlayer";
 import { QuizRunner } from "./QuizRunner";
 import { MockExamRunner } from "./MockExamRunner";
+import { InteractiveLabViewer } from "./InteractiveLabViewer";
 
 export interface StudyStepModalProps {
   plan: StudyPlan;
@@ -115,6 +116,14 @@ export function StudyStepModal({
           />
         );
       }
+      case "interactive_lab":
+        return (
+          <InteractiveLabViewer
+            progress={progress}
+            step={step}
+            onClose={onClose}
+          />
+        );
     }
   };
 

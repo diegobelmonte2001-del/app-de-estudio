@@ -85,6 +85,7 @@ export async function POST(request: Request): Promise<NextResponse> {
           },
         ],
         mockExams: [],
+        curatedResources: [],
       };
 
       const savedPlan = await savePlan(draftPlan);

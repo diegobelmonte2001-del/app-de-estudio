@@ -62,6 +62,14 @@ function resolveSafeJsonPath(baseDir: string, slug: string): string {
   return target;
 }
 
+function isReadOnlyFsError(error: unknown): boolean {
+  if (typeof error !== "object" || error === null || !("code" in error)) {
+    return false;
+  }
+  const code = (error as { code?: string }).code;
+  return code === "EROFS" || code === "EACCES" || code === "EPERM";
+}
+
 function isEnoent(error: unknown): boolean {
   return (
     typeof error === "object" &&
@@ -189,10 +197,22 @@ export async function saveProgress(
   rootDir: string = process.cwd(),
 ): Promise<PlanProgress> {
   const validated = PlanProgressSchema.parse(progress);
-  const progressDir = getProgressDir(rootDir);
-  await ensureDir(progressDir);
-  const filePath = resolveSafeJsonPath(progressDir, slug);
-  await fs.writeFile(filePath, `${JSON.stringify(validated, null, 2)}\n`, "utf8");
+  try {
+    const progressDir = getProgressDir(rootDir);
+    await ensureDir(progressDir);
+    const filePath = resolveSafeJsonPath(progressDir, slug);
+    await fs.writeFile(
+      filePath,
+      `${JSON.stringify(validated, null, 2)}\n`,
+      "utf8",
+    );
+  } catch (error) {
+    // On serverless platforms (e.g. Vercel), the filesystem is read-only;
+    // client-side localStorage persists each user's progress independently.
+    if (!isReadOnlyFsError(error)) {
+      throw error;
+    }
+  }
   return validated;
 }
 

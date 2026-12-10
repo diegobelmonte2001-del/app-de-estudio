@@ -96,6 +96,9 @@ function calculateStepReadiness(
       const best = Math.max(...attempts.map((a) => a.scoreOutOf10));
       return Math.round(clamp(best * 10, 0, 100));
     }
+    case "interactive_lab": {
+      return progress.completedStepIds.includes(step.id) ? 100 : 0;
+    }
   }
 }
 

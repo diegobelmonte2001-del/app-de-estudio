@@ -78,12 +78,17 @@ export function FlashcardPlayer({
   const dispatchProgressAction = useStudyStore(
     (state) => state.dispatchProgressAction,
   );
+  const sprintMode8020 = useStudyStore((state) => state.sprintMode8020);
 
   const isReviewMode = Boolean(reviewCards && reviewCards.length > 0 && !step);
 
   const items = useMemo<ActiveCardItem[]>(() => {
     if (step) {
-      return step.content.cards.map((card) => ({ card }));
+      const allCards = step.content.cards;
+      const coreCards = allCards.filter((c) => c.priority === "core_20");
+      const selected =
+        sprintMode8020 && coreCards.length > 0 ? coreCards : allCards;
+      return selected.map((card) => ({ card }));
     }
     if (reviewCards) {
       return reviewCards.map((d) => ({
@@ -92,7 +97,7 @@ export function FlashcardPlayer({
       }));
     }
     return [];
-  }, [step, reviewCards]);
+  }, [step, reviewCards, sprintMode8020]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);

@@ -28,8 +28,13 @@ export function QuizRunner({ topicId, step, onClose }: QuizRunnerProps) {
   const dispatchProgressAction = useStudyStore(
     (state) => state.dispatchProgressAction,
   );
+  const sprintMode8020 = useStudyStore((state) => state.sprintMode8020);
 
-  const questions = step.content.questions;
+  const questions = useMemo(() => {
+    const all = step.content.questions;
+    const core = all.filter((q) => q.priority === "core_20");
+    return sprintMode8020 && core.length > 0 ? core : all;
+  }, [step.content.questions, sprintMode8020]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [isFinished, setIsFinished] = useState(false);

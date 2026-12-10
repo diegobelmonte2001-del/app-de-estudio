@@ -6,8 +6,38 @@ import type {
   StudyPlan,
   UpdatePlanMeta,
 } from "@/lib/study/schema";
-import type { PlanProgress, ProgressAction } from "@/lib/study/progress-schema";
+import {
+  PlanProgressSchema,
+  type PlanProgress,
+  type ProgressAction,
+} from "@/lib/study/progress-schema";
 import { applyProgressAction } from "@/lib/study/algorithms";
+
+const LOCAL_PROGRESS_PREFIX = "astra-local-progress:";
+
+function readLocalProgress(slug: string): PlanProgress | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(`${LOCAL_PROGRESS_PREFIX}${slug}`);
+    if (!raw) return null;
+    const parsed = PlanProgressSchema.safeParse(JSON.parse(raw));
+    return parsed.success ? parsed.data : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeLocalProgress(slug: string, progress: PlanProgress): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      `${LOCAL_PROGRESS_PREFIX}${slug}`,
+      JSON.stringify(progress),
+    );
+  } catch {
+    // Ignore storage quota / private-browsing errors
+  }
+}
 
 export type StudyTab = "path" | "progress";
 
@@ -16,6 +46,7 @@ interface StudyStoreState {
   activePlan: StudyPlan | null;
   progress: PlanProgress | null;
   activeTab: StudyTab;
+  sprintMode8020: boolean;
   activeTopicId: string | null;
   activeStepId: string | null;
   isLoadingPlans: boolean;
@@ -26,6 +57,7 @@ interface StudyStoreState {
   fetchPlans: () => Promise<void>;
   loadPlan: (slug: string) => Promise<void>;
   setActiveTab: (tab: StudyTab) => void;
+  toggleSprintMode8020: () => void;
   openStep: (topicId: string, stepId: string) => void;
   closeStep: () => void;
   dispatchProgressAction: (action: ProgressAction) => Promise<void>;
@@ -40,6 +72,7 @@ export const useStudyStore = create<StudyStoreState>((set, get) => ({
   activePlan: null,
   progress: null,
   activeTab: "path",
+  sprintMode8020: false,
   activeTopicId: null,
   activeStepId: null,
   isLoadingPlans: false,
@@ -83,9 +116,14 @@ export const useStudyStore = create<StudyStoreState>((set, get) => ({
         plan: StudyPlan;
         progress: PlanProgress;
       };
+      const localProgress = readLocalProgress(slug);
+      const effectiveProgress =
+        localProgress && localProgress.updatedAt >= data.progress.updatedAt
+          ? localProgress
+          : data.progress;
       set({
         activePlan: data.plan,
-        progress: data.progress,
+        progress: effectiveProgress,
         activeTopicId: null,
         activeStepId: null,
         isLoadingPlan: false,
@@ -102,6 +140,10 @@ export const useStudyStore = create<StudyStoreState>((set, get) => ({
     set({ activeTab: tab });
   },
 
+  toggleSprintMode8020: () => {
+    set((state) => ({ sprintMode8020: !state.sprintMode8020 }));
+  },
+
   openStep: (topicId: string, stepId: string) => {
     set({ activeTopicId: topicId, activeStepId: stepId });
   },
@@ -116,6 +158,7 @@ export const useStudyStore = create<StudyStoreState>((set, get) => ({
 
     const previousProgress = progress;
     const optimisticProgress = applyProgressAction(activePlan, progress, action);
+    writeLocalProgress(activePlan.slug, optimisticProgress);
     set({ progress: optimisticProgress, isSaving: true, error: null });
 
     try {
@@ -134,10 +177,12 @@ export const useStudyStore = create<StudyStoreState>((set, get) => ({
         throw new Error(data?.error ?? "No se pudo guardar el progreso");
       }
       const data = (await response.json()) as { progress: PlanProgress };
+      writeLocalProgress(activePlan.slug, data.progress);
       set({ progress: data.progress, isSaving: false });
     } catch (err) {
+      // Keep localStorage progress intact even if remote persistence fails
       set({
-        progress: previousProgress,
+        progress: readLocalProgress(activePlan.slug) ?? previousProgress,
         isSaving: false,
         error:
           err instanceof Error ? err.message : "Error al guardar el progreso",

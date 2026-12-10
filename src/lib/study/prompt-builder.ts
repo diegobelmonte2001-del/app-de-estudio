@@ -90,3 +90,38 @@ ${gapLines}
 2. Un set de **flashcards de rescate** (1-2 por laguna) y **preguntas tipo test de verificación** nuevas (sin repetir exactamente las anteriores).
 3. Añade esta mini-lección y el quiz de rescate a \`study-plans/${plan.slug}.json\` (o entrégamelo listo para importar) y valida el archivo con \`npm run validate:plans\`.`;
 }
+
+export function buildInteractiveLabPrompt(
+  plan: StudyPlan,
+  topic: StudyTopic,
+  idea?: string,
+): string {
+  const ideaLine = idea?.trim()
+    ? `**Idea del simulador**: ${idea.trim()}`
+    : `**Objetivo visual**: Diseña un simulador o diagrama interactivo paso a paso (estilo 3Blue1Brown / Apple-clean) donde pueda tocar parámetros en tiempo real y ver cómo cambia el sistema.`;
+
+  return `Quiero añadir un **Laboratorio Interactivo (\`interactive_lab\`)** a mi plan **"${plan.title}"** (${plan.subject}) para el **Tema ${topic.order}: ${topic.title}**.
+
+${ideaLine}
+
+### Instrucciones técnicas
+1. Crea un archivo HTML autocontenido (cero dependencias externas o CDN frágiles, diseño limpio sobre fondo \`#F5F5F7\` / tarjetas blancas \`#FFFFFF\` y acento \`#2B4EFF\`) en \`public/labs/${plan.slug}/${topic.id}-lab.html\`.
+2. Añade un nuevo paso \`type: "interactive_lab"\` al tema \`${topic.id}\` dentro de \`study-plans/${plan.slug}.json\` con \`labPath: "/labs/${plan.slug}/${topic.id}-lab.html"\`, \`instructions[]\` y \`learningGoals[]\`.
+3. Ejecuta \`npm run validate:plans\` para confirmar que pasa la validación Zod.`;
+}
+
+export function buildResourceHuntPrompt(
+  plan: StudyPlan,
+  topic?: StudyTopic,
+): string {
+  const scope = topic
+    ? `enfocado en el **Tema ${topic.order}: ${topic.title}**`
+    : `para todo el plan **"${plan.title}"** (${plan.subject})`;
+
+  return `Usa subagentes de investigación para hacer un **Filtro Bibliográfico 80/20** y una **Caza de Recursos Open-Source Verificados** ${scope}.
+
+### Qué necesito que añadas a \`study-plans/${plan.slug}.json\`
+1. **Filtro Bibliográfico (\`sources[]\`)**: evalúa los libros/papers/documentos clave con \`priority: "essential" | "recommended" | "skip"\`, \`chaptersToRead[]\` (solo los capítulos que aportan el 80 % del valor) y \`whyRead\`.
+2. **Recursos Open-Source (\`curatedResources[]\`)**: busca repositorios GitHub reales, modelos 3D (STL/GLB), datasets, calculadoras o vídeos de referencia, verifica que cada URL funciona y añádelos con \`type\`, \`whyItMatters\` y \`verified: true\`.
+3. Valida el archivo final con \`npm run validate:plans\`.`;
+}

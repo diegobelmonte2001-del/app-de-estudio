@@ -19,6 +19,7 @@ import {
   FileText,
   BookOpen,
   Award,
+  Zap,
 } from "lucide-react";
 import { toast } from "sonner";
 import type {
@@ -38,6 +39,55 @@ export interface SmartTextViewerProps {
 }
 
 type ViewMode = "cover" | "reader" | "complete";
+
+function normalizeInlineMath(text: string): string {
+  return text.replace(/\$([^$\n]{1,100})\$/g, (_match, expr: string) =>
+    expr
+      .replace(/\\rightarrow|\\to/g, "→")
+      .replace(/\\approx/g, "≈")
+      .replace(/\\times/g, "×")
+      .replace(/\\Delta/g, "Δ")
+      .replace(/\\Pi/g, "Π")
+      .replace(/\\pm/g, "±")
+      .replace(/\\le/g, "≤")
+      .replace(/\\ge/g, "≥")
+      .replace(/\^\{([^}]+)\}/g, "$1")
+      .replace(/_\{([^}]+)\}/g, "$1")
+      .replace(/[{}]/g, "")
+      .trim(),
+  );
+}
+
+function extractSprintSummaryMarkdown(markdown: string): string {
+  const normalized = normalizeInlineMath(markdown);
+  const blocks = normalized.split(/\n{2,}/);
+  const kept: string[] = [];
+
+  for (const block of blocks) {
+    const trimmed = block.trim();
+    if (!trimmed) continue;
+    const lines = trimmed.split("\n");
+    const isTable =
+      lines.length >= 2 &&
+      lines[0].includes("|") &&
+      /\|?\s*:?-{3,}:?\s*\|/.test(lines[1]);
+
+    if (isTable || trimmed.startsWith("#")) {
+      kept.push(trimmed);
+      continue;
+    }
+
+    const bulletLines = lines.filter((l) => /^\s*[-*+]\s+/.test(l) || /^\s*\d+\.\s+/.test(l));
+    if (bulletLines.length > 0) {
+      kept.push(bulletLines.slice(0, 6).join("\n"));
+    }
+  }
+
+  if (kept.length > 0) {
+    return kept.join("\n\n");
+  }
+  return normalized;
+}
 
 function extractPreview(markdown: string): string {
   const cleaned = markdown
@@ -64,8 +114,20 @@ export function SmartTextViewer({
   const dispatchProgressAction = useStudyStore(
     (state) => state.dispatchProgressAction,
   );
+  const sprintMode8020 = useStudyStore((state) => state.sprintMode8020);
+  const toggleSprintMode8020 = useStudyStore(
+    (state) => state.toggleSprintMode8020,
+  );
 
-  const sections = step.content.sections;
+  const allSections = step.content.sections;
+  const hasCoreTagged = allSections.some((s) => s.priority === "core_20");
+  const sections = useMemo(
+    () =>
+      sprintMode8020 && hasCoreTagged
+        ? allSections.filter((s) => s.priority === "core_20")
+        : allSections,
+    [allSections, hasCoreTagged, sprintMode8020],
+  );
   const isBookmarked = progress.bookmarkedStepIds.includes(step.id);
 
   const firstUnfinishedIndex = useMemo(() => {
@@ -529,6 +591,20 @@ export function SmartTextViewer({
           <div className="flex items-center gap-2">
             <button
               type="button"
+              onClick={toggleSprintMode8020}
+              aria-pressed={sprintMode8020}
+              title="Alternar Modo 80/20 (Solo lo esencial)"
+              className={`flex h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition-colors ${
+                sprintMode8020
+                  ? "border-amber-400/50 bg-amber-50 text-amber-800"
+                  : "border-black/[0.06] bg-white text-zinc-600 hover:bg-zinc-50"
+              }`}
+            >
+              <Zap className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">80/20</span>
+            </button>
+            <button
+              type="button"
               onClick={handleToggleBookmark}
               aria-label="Marcador"
               className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
@@ -575,6 +651,22 @@ export function SmartTextViewer({
                 <h2 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
                   {currentSection.title}
                 </h2>
+
+                {sprintMode8020 && (
+                  <div className="mt-4 flex items-center justify-between gap-2 rounded-2xl border border-amber-300/60 bg-amber-50/80 px-4 py-2.5 text-xs text-amber-950">
+                    <span className="flex items-center gap-1.5 font-semibold">
+                      <Zap className="h-3.5 w-3.5 text-amber-600" />
+                      Modo 80/20 · Vista Relámpago (tablas + perlas clave + micro-check)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={toggleSprintMode8020}
+                      className="cursor-pointer font-bold underline"
+                    >
+                      Ver texto completo
+                    </button>
+                  </div>
+                )}
 
                 <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-zinc-700">
                   <ReactMarkdown
@@ -650,7 +742,9 @@ export function SmartTextViewer({
                       ),
                     }}
                   >
-                    {currentSection.markdown}
+                    {sprintMode8020
+                      ? extractSprintSummaryMarkdown(currentSection.markdown)
+                      : normalizeInlineMath(currentSection.markdown)}
                   </ReactMarkdown>
                 </div>
               </div>

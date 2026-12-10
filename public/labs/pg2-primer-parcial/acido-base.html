@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Interactivo · Equilibrio Ácido-Base</title>
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --card: #FFFFFF;
+      --ink: #141416;
+      --muted: #6E6E73;
+      --cobalt: #2B4EFF;
+      --border: rgba(0, 0, 0, 0.07);
+      --green: #059669;
+      --amber: #D97706;
+      --red: #DC2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 20px;
+      line-height: 1.45;
+    }
+    .container { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .preset-btn.active { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .slider-row { margin-bottom: 14px; }
+    .slider-row:last-child { margin-bottom: 0; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .slider-val {
+      font-variant-numeric: tabular-nums;
+      color: var(--cobalt);
+      font-weight: 700;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cobalt);
+      cursor: pointer;
+    }
+    .dx-banner {
+      border-radius: 18px;
+      padding: 16px;
+      background: #F0F3FF;
+      border: 1px solid rgba(43, 78, 255, 0.18);
+      margin-bottom: 14px;
+    }
+    .dx-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .dx-sub { font-size: 13px; color: #3F3F46; margin-top: 4px; }
+    .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .metric {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .metric-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .metric-val { font-size: 20px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .metric-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .badge-ok { background: rgba(5, 150, 105, 0.12); color: var(--green); }
+    .badge-warn { background: rgba(217, 119, 6, 0.14); color: var(--amber); }
+    .badge-bad { background: rgba(220, 38, 38, 0.12); color: var(--red); }
+    .bar-wrap { margin-top: 14px; }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #DC2626 0%, #D97706 32%, #059669 45%, #059669 55%, #D97706 68%, #2B4EFF 100%);
+      position: relative;
+      margin-top: 8px;
+    }
+    .bar-thumb {
+      position: absolute;
+      top: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--ink);
+      transform: translateX(-50%);
+      transition: left 0.12s ease;
+    }
+    .bar-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="presets" id="presets">
+      <button class="preset-btn active" data-preset="normal">Normal</button>
+      <button class="preset-btn" data-preset="cad">Cetoacidosis Diabética</button>
+      <button class="preset-btn" data-preset="diarrea">Diarrea (AG Normal)</button>
+      <button class="preset-btn" data-preset="vomitos">Vómitos (Alcalosis Met.)</button>
+      <button class="preset-btn" data-preset="epoc">EPOC Crónico</button>
+      <button class="preset-btn" data-preset="mixto">Mixto (CAD + Alc. Met.)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="eyebrow">Gasometría e Ionograma (Desliza para simular)</div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span>pH arterial (7.35–7.45)</span><span class="slider-val" id="val-ph">7.40</span></div>
+          <input type="range" id="ph" min="6.90" max="7.70" step="0.01" value="7.40" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span>pCO₂ (35–45 mmHg)</span><span class="slider-val" id="val-pco2">40 mmHg</span></div>
+          <input type="range" id="pco2" min="15" max="80" step="1" value="40" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span>HCO₃⁻ (22–26 mEq/L)</span><span class="slider-val" id="val-hco3">24 mEq/L</span></div>
+          <input type="range" id="hco3" min="5" max="45" step="1" value="24" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span>Na⁺ (135–145 mEq/L)</span><span class="slider-val" id="val-na">140 mEq/L</span></div>
+          <input type="range" id="na" min="120" max="160" step="1" value="140" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span>Cl⁻ (98–106 mEq/L)</span><span class="slider-val" id="val-cl">104 mEq/L</span></div>
+          <input type="range" id="cl" min="80" max="125" step="1" value="104" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head"><span>Albúmina (4.0 g/dL ref.)</span><span class="slider-val" id="val-alb">4.0 g/dL</span></div>
+          <input type="range" id="alb" min="1.5" max="5.0" step="0.1" value="4.0" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Diagnóstico Fisiopatológico en Tiempo Real</div>
+
+        <div class="dx-banner">
+          <div class="dx-title" id="dx-title">Equilibrio Ácido-Base Normal</div>
+          <div class="dx-sub" id="dx-sub">pH, pCO₂ y HCO₃⁻ dentro de rango fisiológico.</div>
+          <span class="badge badge-ok" id="dx-badge">Sin trastorno mixto</span>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric-label">Anión Gap (Corregido)</div>
+            <div class="metric-val" id="m-ag">12.0</div>
+            <div class="metric-note" id="m-ag-note">Normal (8–12 mEq/L)</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Compensación Esperada</div>
+            <div class="metric-val" id="m-comp">40 ± 2</div>
+            <div class="metric-note" id="m-comp-note">Fórmula de Winter / Regla</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Cociente Delta (ΔAG / ΔHCO₃⁻)</div>
+            <div class="metric-val" id="m-delta">—</div>
+            <div class="metric-note" id="m-delta-note">Aplica si AG &gt; 12</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Brecha de Cloro</div>
+            <div class="metric-val" id="m-cl">Normal</div>
+            <div class="metric-note" id="m-cl-note">Na⁺ − Cl⁻ = 36 mEq/L</div>
+          </div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="eyebrow" style="margin-bottom:2px;">Escala de pH Arterial</div>
+          <div class="bar-track">
+            <div class="bar-thumb" id="ph-thumb" style="left: 62.5%;"></div>
+          </div>
+          <div class="bar-labels">
+            <span>6.90 Acidemia</span>
+            <span>7.35–7.45 Normal</span>
+            <span>7.70 Alcalemia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PRESETS = {
+      normal:  { ph: 7.40, pco2: 40, hco3: 24, na: 140, cl: 104, alb: 4.0 },
+      cad:     { ph: 7.21, pco2: 23, hco3: 9,  na: 138, cl: 102, alb: 4.0 },
+      diarrea: { ph: 7.28, pco2: 28, hco3: 14, na: 139, cl: 114, alb: 4.0 },
+      vomitos: { ph: 7.52, pco2: 49, hco3: 38, na: 138, cl: 88,  alb: 4.0 },
+      epoc:    { ph: 7.34, pco2: 62, hco3: 33, na: 140, cl: 97,  alb: 4.0 },
+      mixto:   { ph: 7.39, pco2: 39, hco3: 23, na: 140, cl: 95,  alb: 4.0 },
+    };
+
+    const ids = ["ph", "pco2", "hco3", "na", "cl", "alb"];
+    const els = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+
+    function update() {
+      const ph = parseFloat(els.ph.value);
+      const pco2 = parseFloat(els.pco2.value);
+      const hco3 = parseFloat(els.hco3.value);
+      const na = parseFloat(els.na.value);
+      const cl = parseFloat(els.cl.value);
+      const alb = parseFloat(els.alb.value);
+
+      document.getElementById("val-ph").textContent = ph.toFixed(2);
+      document.getElementById("val-pco2").textContent = `${pco2} mmHg`;
+      document.getElementById("val-hco3").textContent = `${hco3} mEq/L`;
+      document.getElementById("val-na").textContent = `${na} mEq/L`;
+      document.getElementById("val-cl").textContent = `${cl} mEq/L`;
+      document.getElementById("val-alb").textContent = `${alb.toFixed(1)} g/dL`;
+
+      const pct = Math.max(0, Math.min(100, ((ph - 6.90) / (7.70 - 6.90)) * 100));
+      document.getElementById("ph-thumb").style.left = `${pct}%`;
+
+      const agRaw = na - (cl + hco3);
+      const agCorr = agRaw + 2.5 * (4.0 - alb);
+      document.getElementById("m-ag").textContent = `${agCorr.toFixed(1)}`;
+      document.getElementById("m-ag-note").textContent =
+        agCorr > 14 ? `AG Elevado (sin corr: ${agRaw.toFixed(1)})` : `Normal (sin corr: ${agRaw.toFixed(1)})`;
+
+      const naClDiff = na - cl;
+      document.getElementById("m-cl").textContent = naClDiff < 32 ? "Hiperclorémico" : naClDiff > 40 ? "Hipoclorémico" : "Normal";
+      document.getElementById("m-cl-note").textContent = `Na⁺ − Cl⁻ = ${naClDiff} mEq/L`;
+
+      let dxTitle = "Equilibrio Ácido-Base Normal";
+      let dxSub = "pH, pCO₂ y HCO₃⁻ dentro de rango fisiológico.";
+      let badgeText = "Sin trastorno mixto";
+      let badgeCls = "badge badge-ok";
+      let compVal = "40 ± 2";
+      let compNote = "Rango normal";
+      let deltaVal = "—";
+      let deltaNote = "Aplica si AG > 12";
+
+      if (ph < 7.35) {
+        if (hco3 < 22) {
+          const winter = 1.5 * hco3 + 8;
+          compVal = `${winter.toFixed(1)} ± 2`;
+          compNote = "Winter: 1.5×HCO₃⁻ + 8 ± 2";
+          dxTitle = agCorr > 14 ? "Acidosis Metabólica Anión Gap Elevado" : "Acidosis Metabólica Hiperclorémica (AG Normal)";
+          if (pco2 > winter + 2) {
+            dxSub = `pCO₂ (${pco2}) > esperada (${winter.toFixed(1)}): retención de CO₂ asociada.`;
+            badgeText = "Trastorno mixto (+ Acidosis Resp.)";
+            badgeCls = "badge badge-bad";
+          } else if (pco2 < winter - 2) {
+            dxSub = `pCO₂ (${pco2}) < esperada (${winter.toFixed(1)}): hiperventilación añadida.`;
+            badgeText = "Trastorno mixto (+ Alcalosis Resp.)";
+            badgeCls = "badge badge-warn";
+          } else {
+            dxSub = "Compensación respiratoria adecuada según fórmula de Winter.";
+            badgeText = "Compensación adecuada";
+            badgeCls = "badge badge-ok";
+          }
+        } else {
+          dxTitle = "Acidosis Respiratoria";
+          const expHco3Acute = 24 + 0.1 * (pco2 - 40);
+          const expHco3Chron = 24 + 0.35 * (pco2 - 40);
+          compVal = `${expHco3Acute.toFixed(1)}–${expHco3Chron.toFixed(1)}`;
+          compNote = "HCO₃⁻ esp. (aguda vs crónica)";
+          dxSub = `Hipoventilación (pCO₂ ${pco2} mmHg).`;
+          badgeText = hco3 >= expHco3Chron - 2 ? "Patrón crónico compensado" : "Patrón agudo";
+          badgeCls = "badge badge-warn";
+        }
+      } else if (ph > 7.45) {
+        if (hco3 > 26) {
+          const expPco2 = 40 + 0.7 * (hco3 - 24);
+          compVal = `${expPco2.toFixed(1)} ± 2`;
+          compNote = "40 + 0.7×(HCO₃⁻ − 24)";
+          dxTitle = "Alcalosis Metabólica";
+          if (Math.abs(pco2 - expPco2) > 4) {
+            dxSub = `pCO₂ (${pco2}) fuera de compensación esperada (${expPco2.toFixed(1)}).`;
+            badgeText = "Posible trastorno mixto";
+            badgeCls = "badge badge-warn";
+          } else {
+            dxSub = "Compensación respiratoria adecuada.";
+            badgeText = "Compensación adecuada";
+            badgeCls = "badge badge-ok";
+          }
+        } else {
+          dxTitle = "Alcalosis Respiratoria";
+          const expHco3 = 24 - 0.2 * (40 - pco2);
+          compVal = `${expHco3.toFixed(1)} ± 2`;
+          compNote = "HCO₃⁻ esp. (aguda)";
+          dxSub = `Hiperventilación alveolar (pCO₂ ${pco2} mmHg).`;
+          badgeText = "Trastorno respiratorio";
+          badgeCls = "badge badge-warn";
+        }
+      } else if (agCorr > 14) {
+        dxTitle = "Trastorno Mixto Oculto (pH normal con AG elevado)";
+        dxSub = "Un Anión Gap elevado con pH normal delata acidosis metabólica + alcalosis concomitante.";
+        badgeText = "Trastorno mixto oculto";
+        badgeCls = "badge badge-bad";
+      }
+
+      if (agCorr > 14 && hco3 < 24) {
+        const ratio = (agCorr - 12) / Math.max(0.5, 24 - hco3);
+        deltaVal = ratio.toFixed(2);
+        if (ratio < 1) deltaNote = "< 1: + Acidosis AG normal";
+        else if (ratio > 2) deltaNote = "> 2: + Alcalosis metabólica";
+        else deltaNote = "1–2: Acidosis AG puro";
+      } else if (agCorr > 14) {
+        deltaVal = "> 2.0";
+        deltaNote = "HCO₃⁻ normal/alto + AG alto → + Alcalosis Met.";
+      }
+
+      document.getElementById("dx-title").textContent = dxTitle;
+      document.getElementById("dx-sub").textContent = dxSub;
+      const badge = document.getElementById("dx-badge");
+      badge.textContent = badgeText;
+      badge.className = badgeCls;
+      document.getElementById("m-comp").textContent = compVal;
+      document.getElementById("m-comp-note").textContent = compNote;
+      document.getElementById("m-delta").textContent = deltaVal;
+      document.getElementById("m-delta-note").textContent = deltaNote;
+    }
+
+    ids.forEach((id) => els[id].addEventListener("input", () => {
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      update();
+    }));
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = PRESETS[btn.dataset.preset];
+        Object.entries(p).forEach(([k, v]) => { els[k].value = v; });
+        update();
+      });
+    });
+
+    update();
+  </script>
+</body>
+</html>

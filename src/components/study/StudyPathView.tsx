@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Sparkles, ArrowRight, BookOpen, Layers, HelpCircle, FileCheck2 } from "lucide-react";
+import { Sparkles, ArrowRight, BookOpen, Layers, HelpCircle, FileCheck2, FlaskConical, Zap } from "lucide-react";
 import {
   TopicPuckNode,
   type TopicPuckStepItem,
@@ -33,6 +33,7 @@ export interface StudyPathViewProps {
   topics: StudyPathTopicItem[];
   nextUp: NextUpStepInfo | null;
   focusedTopicId?: string | null;
+  sprintMode8020?: boolean;
   onSelectStep: (topicId: string, stepId: string) => void;
   onContinueNext: () => void;
   onOpenAntigravity: () => void;
@@ -46,6 +47,7 @@ const STEP_BADGE_MAP: Record<
   flashcards: { label: "FLASHCARDS", Icon: Layers },
   quiz: { label: "QUIZ", Icon: HelpCircle },
   mock_exam: { label: "SIMULACRO", Icon: FileCheck2 },
+  interactive_lab: { label: "LABORATORIO INTERACTIVO", Icon: FlaskConical },
 };
 
 const STAGGER_OFFSETS = [
@@ -59,6 +61,7 @@ export function StudyPathView({
   topics,
   nextUp,
   focusedTopicId,
+  sprintMode8020 = false,
   onSelectStep,
   onContinueNext,
   onOpenAntigravity,
@@ -99,14 +102,22 @@ export function StudyPathView({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenAntigravity}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-black/[0.06] bg-white px-4 py-2 text-xs font-semibold text-[#141416] shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#2B4EFF]/30 hover:text-[#2B4EFF] hover:shadow-sm"
-        >
-          <Sparkles className="h-3.5 w-3.5 text-[#2B4EFF]" />
-          Antigravity
-        </button>
+        <div className="flex items-center gap-2">
+          {sprintMode8020 && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/12 px-3 py-1.5 text-[11px] font-bold text-amber-800">
+              <Zap className="h-3 w-3" />
+              Modo 80/20 activo
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={onOpenAntigravity}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-black/[0.06] bg-white px-4 py-2 text-xs font-semibold text-[#141416] shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#2B4EFF]/30 hover:text-[#2B4EFF] hover:shadow-sm"
+          >
+            <Sparkles className="h-3.5 w-3.5 text-[#2B4EFF]" />
+            Antigravity
+          </button>
+        </div>
       </div>
 
       {/* Vertical Staggered Path of 3D Ceramic Pucks */}

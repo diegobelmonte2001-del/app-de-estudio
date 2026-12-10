@@ -20,8 +20,8 @@ Plataforma de estudio interactiva con estética Apple-clean inspirada en **Astra
 | **API REST** | `src/app/api/plans/route.ts`, `[slug]/route.ts`, `[slug]/progress/route.ts` | Listado, importación/borrador, lectura, edición, borrado y mutaciones atómicas de progreso. |
 | **Estado Cliente** | `src/store/useStudyStore.ts` | Store Zustand v5 con actualizaciones optimistas y sincronización API. |
 | **Shell & Progreso** | `src/app/page.tsx`, `src/app/nuevo/page.tsx`, `src/app/plan/[slug]/page.tsx`, `PlanSidebar.tsx`, `StudyPathView.tsx`, `TopicPuckNode.tsx`, `ReadinessWheel.tsx`, `ProgressBentoGrid.tsx`, `AntigravityBridgeModal.tsx` | Biblioteca de planes, onboarding 4 preguntas + dropzone JSON, sidebar, ruta vertical de discos 3D cerámicos, rueda radial SVG interactiva con `<textPath>` y grid Bento 2×2. |
-| **Motores de Estudio** | `SmartTextViewer.tsx`, `FlashcardPlayer.tsx`, `QuizRunner.tsx`, `MockExamRunner.tsx`, `StudyStepModal.tsx` | Texto Inteligente (portada con acordeones + lector paso a paso con micro-checks), Flashcards 3D SM-2, Quiz con justificación de distractores y Simulacros cronometrados. |
-| **Contenido & Tooling** | `study-plans/pg2-primer-parcial.json`, `study-plans/plan-general-contabilidad.json`, `scripts/validate-plans.ts`, `.agents/skills/generar-plan-estudio/` (`SKILL.md`, `scripts/extract_omni_hub.py`, `scripts/assemble_plan.py`, `references/quality_rubric.md`) | Plan completo 1º Parcial PG2 (17 temas, 55 pasos, 165 flashcards, 169 quiz + 4 simulacros / 110 preg.), plan demo PGC, validador Zod CLI y skill industrial OMNI-HUB → StudyPlan. |
+| **Motores de Estudio** | `SmartTextViewer.tsx`, `FlashcardPlayer.tsx`, `QuizRunner.tsx`, `MockExamRunner.tsx`, `InteractiveLabViewer.tsx`, `StudyStepModal.tsx` | Texto Inteligente (con Vista Relámpago **Modo 80/20**), Flashcards 3D SM-2, Quiz con distractores, Simulacros cronometrados y **Laboratorios Interactivos** (`public/labs/<slug>/*.html` en iframe `sandbox`). |
+| **Contenido & Tooling** | `study-plans/pg2-primer-parcial.json`, `public/labs/pg2-primer-parcial/acido-base.html`, `study-plans/plan-general-contabilidad.json`, `scripts/validate-plans.ts`, `.agents/skills/generar-plan-estudio/` | Plan completo 1º Parcial PG2 (17 temas, 56 pasos incl. Simulador Ácido-Base, 165 flashcards, 169 quiz + 4 simulacros / 110 preg.), plan demo PGC, validador Zod CLI y skill universal v2.0 (OMNI-HUB, Filtro Bibliográfico 80/20 y Caza Open-Source). |
 
 ---
 
@@ -29,7 +29,7 @@ Plataforma de estudio interactiva con estética Apple-clean inspirada en **Astra
 ```bash
 npm run validate:plans && npm test && npx tsc --noEmit && npm run build
 ```
-- **Última verificación (2026-12-08)**: `npx tsc --noEmit` (0 errores), `npm test` (3 archivos / 10 tests OK), `npm run validate:plans` (1/1 OK), `npm run build` (OK), QA Playwright en navegador real (15/15 aserciones OK, 0 errores de consola).
+- **Última verificación (2026-12-10)**: `npm run validate:plans` (2/2 OK), `npm test` (3 suites / 11 tests OK), `npx tsc --noEmit` (0 errores), `npm run build` (OK), QA Playwright v2.0 en navegador real (`Modo 80/20`, `Recursos` y `InteractiveLabViewer` en `http://localhost:3000/plan/pg2-primer-parcial` con 0 errores de consola y 0 errores HTTP).
 
 ---
 

@@ -117,4 +117,49 @@ describe("StudyPlanSchema & Zod contracts", () => {
       }).success,
     ).toBe(true);
   });
+
+  it("validates interactive_lab, priority core_20, filtered sources, and curatedResources", () => {
+    const filePath = path.resolve(
+      process.cwd(),
+      "study-plans/pg2-primer-parcial.json",
+    );
+    const raw = readFileSync(filePath, "utf8");
+    const parsed = StudyPlanSchema.safeParse(JSON.parse(raw));
+    expect(parsed.success).toBe(true);
+    if (!parsed.success) return;
+
+    const topic9 = parsed.data.topics.find((t) => t.id === "pg2-t09");
+    expect(topic9).toBeDefined();
+    const labStep = topic9?.steps.find((s) => s.type === "interactive_lab");
+    expect(labStep).toBeDefined();
+    if (labStep?.type === "interactive_lab") {
+      expect(labStep.content.labPath).toBe(
+        "/labs/pg2-primer-parcial/acido-base.html",
+      );
+    }
+
+    const unsafeLab = StudyPlanSchema.safeParse({
+      ...parsed.data,
+      topics: [
+        {
+          id: "t-bad",
+          order: 1,
+          title: "Bad Lab",
+          steps: [
+            {
+              id: "s-bad",
+              type: "interactive_lab",
+              title: "Unsafe",
+              estimatedMinutes: 5,
+              content: {
+                title: "Unsafe",
+                labPath: "https://evil.example.com/hack.html",
+              },
+            },
+          ],
+        },
+      ],
+    });
+    expect(unsafeLab.success).toBe(false);
+  });
 });

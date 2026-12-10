@@ -7,6 +7,7 @@ import {
   Layers,
   HelpCircle,
   FileCheck2,
+  FlaskConical,
   Check,
   Zap,
   ChevronRight,
@@ -25,7 +26,12 @@ import {
   Sparkles,
 } from "lucide-react";
 
-export type TopicStepKind = "smart_text" | "flashcards" | "quiz" | "mock_exam";
+export type TopicStepKind =
+  | "smart_text"
+  | "flashcards"
+  | "quiz"
+  | "mock_exam"
+  | "interactive_lab";
 
 export interface TopicPuckStepItem {
   id: string;
@@ -78,6 +84,7 @@ const STEP_META: Record<
   flashcards: { label: "Flashcards", Icon: Layers },
   quiz: { label: "Quiz", Icon: HelpCircle },
   mock_exam: { label: "Simulacro", Icon: FileCheck2 },
+  interactive_lab: { label: "Laboratorio", Icon: FlaskConical },
 };
 
 function resolveTopicIcon(iconName?: string): ComponentType<{ className?: string }> {
