@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Interactivo · Síndromes Medulares</title>
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --card: #FFFFFF;
+      --ink: #141416;
+      --muted: #6E6E73;
+      --cobalt: #2B4EFF;
+      --border: rgba(0, 0, 0, 0.07);
+      --red: #DC2626;
+      --amber: #D97706;
+      --green: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 20px;
+      line-height: 1.45;
+    }
+    .container { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .tab-btn.active { background: var(--cobalt); color: #fff; border-color: var(--cobalt); }
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .cord-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    svg { width: 100%; max-width: 280px; height: auto; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; font-size: 11px; color: var(--muted); }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+    .dx-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .dx-cause { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .deficit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    @media (max-width: 560px) { .deficit-grid { grid-template-columns: 1fr; } }
+    .dbox { background: var(--bg); border-radius: 16px; padding: 12px; }
+    .dbox-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .dbox-val { font-size: 13px; font-weight: 700; margin-top: 4px; color: var(--ink); }
+    .dbox-note { font-size: 11px; color: #52525B; margin-top: 2px; }
+    .pearl {
+      margin-top: 14px;
+      border-radius: 16px;
+      background: #F0F3FF;
+      border: 1px solid rgba(43, 78, 255, 0.18);
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #1E293B;
+    }
+    .pearl strong { color: var(--cobalt); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="tabs" id="tabs">
+      <button class="tab-btn active" data-syn="brown">Hemisección (Brown-Séquard)</button>
+      <button class="tab-btn" data-syn="completa">Sección Medular Completa</button>
+      <button class="tab-btn" data-syn="anterior">Medular Anterior (ASA)</button>
+      <button class="tab-btn" data-syn="posterior">Cordonal Posterior</button>
+      <button class="tab-btn" data-syn="centro">Centromedular (Siringomielia)</button>
+      <button class="tab-btn" data-syn="cono">Cono vs. Cola de Caballo</button>
+    </div>
+
+    <div class="grid">
+      <div class="card cord-wrap">
+        <div class="eyebrow">Sección Transversal Medular</div>
+        <svg viewBox="0 0 260 220" aria-label="Esquema medular">
+          <!-- Cord outline -->
+          <ellipse cx="130" cy="110" rx="110" ry="82" fill="#EFEFF2" stroke="#D4D4D8" stroke-width="2" />
+          <!-- Gray matter butterfly -->
+          <path d="M90,62 C102,62 110,92 130,92 C150,92 158,62 170,62 C180,62 182,82 174,104 C168,118 178,136 172,154 C162,162 148,148 142,124 L118,124 C112,148 98,162 88,154 C82,136 92,118 86,104 C78,82 80,62 90,62 Z" fill="#D4D4D8" stroke="#A1A1AA" stroke-width="1.5" />
+
+          <!-- Tracts: Dorsal Columns (Posterior) -->
+          <path id="t-dc-l" d="M104,34 Q117,30 128,32 L128,84 Q116,84 106,66 Z" fill="#2B4EFF" opacity="0.22" />
+          <path id="t-dc-r" d="M132,32 Q143,30 156,34 L154,66 Q144,84 132,84 Z" fill="#2B4EFF" opacity="0.22" />
+
+          <!-- Lateral Corticospinal (Motor) -->
+          <ellipse id="t-cst-l" cx="62" cy="96" rx="18" ry="22" fill="#059669" opacity="0.25" />
+          <ellipse id="t-cst-r" cx="198" cy="96" rx="18" ry="22" fill="#059669" opacity="0.25" />
+
+          <!-- Spinothalamic (Pain/Temp) -->
+          <ellipse id="t-stt-l" cx="66" cy="148" rx="20" ry="14" fill="#D97706" opacity="0.25" />
+          <ellipse id="t-stt-r" cx="194" cy="148" rx="20" ry="14" fill="#D97706" opacity="0.25" />
+
+          <!-- Lesion overlay -->
+          <g id="lesion-layer"></g>
+
+          <!-- Labels -->
+          <text x="130" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#52525B">POSTERIOR (Cordones Post.)</text>
+          <text x="130" y="208" text-anchor="middle" font-size="9" font-weight="700" fill="#52525B">ANTERIOR (Art. Espinal Ant.)</text>
+          <text x="34" y="99" text-anchor="middle" font-size="8" font-weight="700" fill="#065F46">CST</text>
+          <text x="226" y="99" text-anchor="middle" font-size="8" font-weight="700" fill="#065F46">CST</text>
+          <text x="36" y="151" text-anchor="middle" font-size="8" font-weight="700" fill="#92400E">ETT</text>
+          <text x="224" y="151" text-anchor="middle" font-size="8" font-weight="700" fill="#92400E">ETT</text>
+        </svg>
+
+        <div class="legend">
+          <span><i class="dot" style="background:#059669;"></i>Vía Piramidal (CST)</span>
+          <span><i class="dot" style="background:#2B4EFF;"></i>Cordón Post. (Propiocep.)</span>
+          <span><i class="dot" style="background:#D97706;"></i>Espinotalámico (Dolor/Tª)</span>
+          <span><i class="dot" style="background:#DC2626;"></i>Área Lesionada</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow">Perfil Clínico Semiológico</div>
+        <div class="dx-title" id="dx-title"></div>
+        <div class="dx-cause" id="dx-cause"></div>
+
+        <div class="deficit-grid">
+          <div class="dbox">
+            <div class="dbox-label">Motilidad (Vía Piramidal / Asta Ant.)</div>
+            <div class="dbox-val" id="d-motor"></div>
+            <div class="dbox-note" id="d-motor-note"></div>
+          </div>
+          <div class="dbox">
+            <div class="dbox-label">Dolor y Temperatura (Espinotalámico)</div>
+            <div class="dbox-val" id="d-pain"></div>
+            <div class="dbox-note" id="d-pain-note"></div>
+          </div>
+          <div class="dbox">
+            <div class="dbox-label">Propiocepción y Tacto Epicrítico</div>
+            <div class="dbox-val" id="d-prop"></div>
+            <div class="dbox-note" id="d-prop-note"></div>
+          </div>
+          <div class="dbox">
+            <div class="dbox-label">Esfínteres y Reflejos</div>
+            <div class="dbox-val" id="d-sph"></div>
+            <div class="dbox-note" id="d-sph-note"></div>
+          </div>
+        </div>
+
+        <div class="pearl" id="dx-pearl"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SYNDROMES = {
+      brown: {
+        title: "Síndrome de Hemisección Medular (Brown-Séquard)",
+        cause: "Causas clásicas: heridas penetrantes (arma blanca/fuego), compresión lateral o esclerosis múltiple.",
+        motor: "Parálisis IPSILATERAL por debajo",
+        motorNote: "1ª motoneurona por lesión del haz corticoespinal lateral ya decusado (+ 2ª MN en el nivel exacto).",
+        pain: "Pérdida CONTRALATERAL (1–2 niveles por debajo)",
+        painNote: "El haz espinotalámico ya cruzó en la comisura blanca anterior; se pierde en el lado opuesto.",
+        prop: "Pérdida IPSILATERAL por debajo",
+        propNote: "Los cordones posteriores ascienden homolaterales y no decusan hasta el bulbo.",
+        sph: "Esfínteres generalmente preservados",
+        sphNote: "Control bilateral; hiperreflexia y Babinski ipsilateral tras fase de shock medular.",
+        pearl: "<strong>Regla de oro (Diapo 44):</strong> Motor y propiocepción del MISMO lado; dolor y temperatura del lado CONTRARIO.",
+        svg: '<path d="M130,28 A110,82 0 0,1 130,192 L130,28 Z" fill="#DC2626" opacity="0.45" stroke="#DC2626" stroke-width="2" />'
+      },
+      completa: {
+        title: "Síndrome de Sección Medular Completa",
+        cause: "Traumatismo raquimedular grave, mielitis transversa aguda completa o compresión masiva.",
+        motor: "Paraplejía / Tetraplejía BILATERAL",
+        motorNote: "Según nivel: cervical → tetraplejía; dorsal/lumbar → paraplejía.",
+        pain: "Anestesia BILATERAL por debajo del nivel",
+        painNote: "Abolición total de sensibilidad superficial y profunda.",
+        prop: "Abolición BILATERAL por debajo",
+        propNote: "Nivel sensitivo neto en el dermatoma correspondiente.",
+        sph: "Vejiga neurógena + Shock Medular inicial",
+        sphNote: "Fase aguda: flacidez y arreflexia (shock). Crónica: espasticidad, hiperreflexia y Babinski bilateral.",
+        pearl: "<strong>Trampa de examen:</strong> En el shock medular agudo hay hipotonía y arreflexia transitorias aunque la lesión sea de 1ª motoneurona.",
+        svg: '<ellipse cx="130" cy="110" rx="108" ry="80" fill="#DC2626" opacity="0.42" stroke="#DC2626" stroke-width="2" />'
+      },
+      anterior: {
+        title: "Síndrome Medular Anterior (Arteria Espinal Anterior)",
+        cause: "Infarto de la arteria espinal anterior (cirugía aórtica, disección, embolia) o hernia discal anterior.",
+        motor: "Paraplejía / Tetraplejía BILATERAL",
+        motorNote: "Afecta los 2/3 anteriores: haces corticoespinales y astas anteriores.",
+        pain: "Pérdida BILATERAL de dolor y temperatura",
+        painNote: "Lesión de ambos haces espinotalámicos laterales.",
+        prop: "CONSERVADA (tacto fino y vibración intactos)",
+        propNote: "Los cordones posteriores están irrigados por las arterias espinales posteriores.",
+        sph: "Disfunción esfinteriana precoz",
+        sphNote: "Retención urinaria y pérdida de control autonómico.",
+        pearl: "<strong>Clave diagnóstica:</strong> Parálisis + pérdida de termoalgesia bilateral, PERO propiocepción y vibración conservadas.",
+        svg: '<path d="M22,110 A110,82 0 0,0 238,110 L22,110 Z" fill="#DC2626" opacity="0.45" stroke="#DC2626" stroke-width="2" />'
+      },
+      posterior: {
+        title: "Síndrome Cordonal Posterior",
+        cause: "Tabes dorsal (neurosífilis), déficit grave de vitamina B12 (degeneración combinada), ataxia de Friedreich.",
+        motor: "Fuerza CONSERVADA",
+        motorNote: "Vía piramidal intacta (salvo si se asocia degeneración combinada subaguda).",
+        pain: "Dolor y temperatura CONSERVADOS",
+        painNote: "Haces espinotalámicos intactos.",
+        prop: "Pérdida GRAVE bilateral de propiocepción",
+        propNote: "Marcha tabética (taconeante) + Signo de Romberg POSITIVO (empeora al cerrar los ojos).",
+        sph: "Arreflexia si afecta raíces posteriores",
+        sphNote: "Dolores fulgurantes en extremidades inferiores en la tabes dorsal.",
+        pearl: "<strong>Diferencia clave:</strong> Ataxia sensitiva con Romberg (+), a diferencia de la ataxia cerebelosa donde el paciente cae incluso con ojos abiertos.",
+        svg: '<path d="M98,32 Q130,24 162,32 L156,84 L104,84 Z" fill="#DC2626" opacity="0.52" stroke="#DC2626" stroke-width="2" />'
+      },
+      centro: {
+        title: "Síndrome Centromedular (Siringomielia)",
+        cause: "Quiste siringomiélico (frec. asociado a Arnold-Chiari I), ependimoma intramedular o hiperextensión cervical.",
+        motor: "Debilidad 2ª MN en manos (tardía)",
+        motorNote: "Si el quiste crece hacia las astas anteriores cervicales (atrofia de musculatura intrínseca de manos).",
+        pain: "Disociación termoalgésica «en esclavina»",
+        painNote: "Pérdida BILATERAL de dolor y Tª en hombros/brazos por lesión de fibras que decusan en la comisura gris.",
+        prop: "Propiocepción y tacto fino CONSERVADOS",
+        propNote: "Los cordones posteriores quedan respetados.",
+        sph: "Preservados inicialmente",
+        sphNote: "Pueden afectarse si la cavidad progresa.",
+        pearl: "<strong>Palabra clave MIR:</strong> «Disociación termoalgésica suspendida en capa o esclavina» (se quema sin sentir dolor pero nota el tacto).",
+        svg: '<ellipse cx="130" cy="110" rx="34" ry="26" fill="#DC2626" opacity="0.55" stroke="#DC2626" stroke-width="2" />'
+      },
+      cono: {
+        title: "Síndrome del Cono Medular vs. Cola de Caballo",
+        cause: "Cono (L1–L2, médula terminal) vs. Cola de caballo (raíces L2–S5 por debajo de L2).",
+        motor: "Cono: leve y simétrica | Cola: grave y ASIMÉTRICA",
+        motorNote: "Cola de caballo: lesión pura de 2ª motoneurona (radicular) con arreflexia aquílea/rotuliana.",
+        pain: "Cono: anestesia en silla de montar simétrica",
+        painNote: "Cola de caballo: dolor radicular intenso y precoz, anestesia asimétrica en silla de montar.",
+        prop: "Variable según raíces afectadas",
+        propNote: "En cola de caballo predomina el dolor radicular irradiado.",
+        sph: "Cono: afectación esfinteriana PRECOZ y grave",
+        sphNote: "Cola de caballo: afectación esfinteriana más tardía.",
+        pearl: "<strong>Cómo distinguirlos en 5 segundos:</strong> Cono = simétrico + esfínteres precoces + poco dolor. Cola de caballo = asimétrico + dolor radicular intenso + arreflexia.",
+        svg: '<circle cx="130" cy="110" r="24" fill="#DC2626" opacity="0.45" /><path d="M90,145 L170,145" stroke="#DC2626" stroke-width="4" stroke-dasharray="6 4" />'
+      }
+    };
+
+    function render(key) {
+      const s = SYNDROMES[key];
+      document.getElementById("dx-title").textContent = s.title;
+      document.getElementById("dx-cause").textContent = s.cause;
+      document.getElementById("d-motor").textContent = s.motor;
+      document.getElementById("d-motor-note").textContent = s.motorNote;
+      document.getElementById("d-pain").textContent = s.pain;
+      document.getElementById("d-pain-note").textContent = s.painNote;
+      document.getElementById("d-prop").textContent = s.prop;
+      document.getElementById("d-prop-note").textContent = s.propNote;
+      document.getElementById("d-sph").textContent = s.sph;
+      document.getElementById("d-sph-note").textContent = s.sphNote;
+      document.getElementById("dx-pearl").innerHTML = s.pearl;
+      document.getElementById("lesion-layer").innerHTML = s.svg;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        render(btn.dataset.syn);
+      });
+    });
+
+    render("brown");
+  </script>
+</body>
+</html>
